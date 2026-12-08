@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b18">
+<title>MUSICO</title>
+<style>
+:root{--bg:#100b18;--panel:#1d1528;--panel2:#281b37;--purple:#a66aff;--purple2:#c49aff;--muted:#aaa0b7;--line:#39294b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 18px 16px;background:#191123;border-bottom:1px solid var(--line)}
+.logo{font-size:29px;font-weight:800;color:var(--purple2)}
+.tagline{font-size:12px;color:var(--muted);margin-top:4px}
+main{max-width:760px;margin:auto;padding:18px 16px 110px}
+.screen{display:none}.screen.active{display:block}
+.hero{padding:22px;border-radius:20px;background:linear-gradient(135deg,#51227e,#241331);border:1px solid #694294}
+.hero h2{margin:0 0 8px;font-size:23px}.hero p{margin:0;color:#e1d5ed;line-height:1.5;font-size:14px}
+h2{font-size:21px;margin:24px 0 13px}h3{margin:0 0 7px;font-size:16px}
+.muted,.small{color:var(--muted);font-size:13px;line-height:1.5}
+.panel,.track{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:16px;margin-top:12px}
+.searchrow{display:flex;gap:8px}
+input{min-width:0;width:100%;background:#21182d;color:white;border:1px solid #49365d;border-radius:12px;padding:14px;font-size:15px;outline:none}
+input:focus{border-color:var(--purple)}
+button{border:0;border-radius:12px;background:var(--purple);color:white;font-weight:700;padding:12px 16px;font-size:14px;cursor:pointer}
+button.secondary{background:#352443;border:1px solid #59416f}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:4px;padding:10px 6px calc(10px + env(safe-area-inset-bottom));background:#1b1325;border-top:1px solid var(--line);z-index:5}
+nav button{background:transparent;color:var(--muted);padding:9px 8px;flex:1}
+nav button.active{color:var(--purple2);background:#30203f}
+.track{display:flex;gap:12px;align-items:center}
+.cover{width:62px;height:62px;flex:none;object-fit:cover;border-radius:10px;background:#352443}
+.trackinfo{min-width:0;flex:1}
+.tracktitle{font-weight:700;overflow-wrap:anywhere}
+.trackartist{font-size:13px;color:var(--muted);margin-top:5px}
+.trackactions{display:flex;gap:6px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.trackactions button{padding:9px 12px}
+.trackactions a{color:var(--purple2);font-size:12px}
+.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:13px}
+#toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:#352443;border:1px solid #62467c;padding:10px 15px;border-radius:12px;font-size:13px;display:none;z-index:10;max-width:90%;text-align:center}
+audio{width:100%;margin-top:14px}
+@media(min-width:600px){main{padding-top:25px}.hero{padding:30px}}
+</style>
+</head>
+<body>
+<header><div class="logo">♫ MUSICO</div><div class="tagline">Your Music. Your World.</div></header>
+<main>
+<section id="home" class="screen active">
+  <div class="hero">
+    <h2>Music has no borders. 🌍</h2>
+    <p>Discover independent music from around the world with MUSICO. A fresh music experience is on its way.</p>
+    <div class="actions"><button onclick="go('search')">Explore music</button><button class="secondary" onclick="go('library')">Your library</button></div>
+  </div>
+  <h2>Made for music lovers</h2>
+  <div class="panel"><h3>🌍 Worldwide discovery</h3><p class="muted">Explore tracks from Jamendo's independent music catalogue. It does not include every commercial or Bollywood release.</p></div>
+  <div class="panel"><h3>🚫 Ad-free goal</h3><p class="muted">MUSICO is planned as an ad-free experience. This prototype does not insert ads.</p></div>
+  <div class="panel"><h3>🎧 Your personal library</h3><p class="muted">Create playlists on this device. Jamendo API content is streamed, not saved for offline listening.</p></div>
+</section>
+
+<section id="search" class="screen">
+  <h2>Search music 🔎</h2>
+  <div class="searchrow"><input id="query" type="search" placeholder="Song, artist, genre..." autocomplete="off"><button id="searchBtn" onclick="searchMusic()">Search</button></div>
+  <p class="small">Searches Jamendo's independent music catalogue. Some mainstream songs may not be available.</p>
+  <div id="searchMessage" class="panel empty">Type a song, artist or genre to search.</div>
+  <div id="results"></div>
+  <div id="playerPanel" class="panel" style="display:none">
+    <strong id="nowTitle">Now playing</strong><div id="nowArtist" class="small"></div>
+    <audio id="audioPlayer" controls preload="none"></audio>
+    <p class="small">Music provided by Jamendo. Visit the track page for creator and licence information.</p>
+  </div>
+</section>
+
+<section id="library" class="screen">
+  <h2>Your library 🎵</h2>
+  <div class="panel"><h3>Your playlists</h3><p class="muted">Playlist names are saved in this browser on this device.</p>
+    <div class="actions"><button onclick="createPlaylist()">＋ Create playlist</button></div><div id="playlists"></div>
+  </div>
+</section>
+
+<section id="about" class="screen">
+  <h2>About MUSICO</h2>
+  <div class="panel"><h3>MUSICO 2.0</h3><p class="muted">An independent new project. The old MUSICO project is separate and will not be changed by this file.</p>
+  <p class="small">Music search and streaming in this prototype are powered by Jamendo. Track rights and permitted uses depend on each track's licence and Jamendo's API terms.</p>
+  </div>
+</section>
+</main>
+<nav>
+  <button class="active" data-page="home" onclick="go('home')">⌂ Home</button>
+  <button data-page="search" onclick="go('search')">⌕ Search</button>
+  <button data-page="library" onclick="go('library')">♫ Library</button>
+  <button data-page="about" onclick="go('about')">ⓘ About</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+/* Jamendo read-only public client ID. Never put a client secret in this file. */
+const JAMENDO_CLIENT_ID = "eaec79e8";
+const STORAGE_KEY = "musico20_playlists";
+const API = "https://api.jamendo.com/v3.0/tracks/";
+
+function go(page){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===page));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  if(page==="library")renderPlaylists();
+}
+function toast(message){
+  const el=document.getElementById("toast");el.textContent=message;el.style.display="block";
+  clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2600);
+}
+function loadPlaylists(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){return []}}
+function savePlaylists(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
+function createPlaylist(){
+  const name=prompt("Enter playlist name:");if(!name||!name.trim())return;
+  const items=loadPlaylists();items.push({id:Date.now(),name:name.trim()});savePlaylists(items);renderPlaylists();toast("Playlist created!");
+}
+function deletePlaylist(id){
+  if(!confirm("Delete this playlist?"))return;
+  savePlaylists(loadPlaylists().filter(p=>p.id!==id));renderPlaylists();toast("Playlist deleted.");
+}
+function renderPlaylists(){
+  const box=document.getElementById("playlists"),items=loadPlaylists();box.innerHTML="";
+  if(!items.length){box.innerHTML='<div class="empty">No playlists yet. Create your first playlist!</div>';return}
+  items.forEach(p=>{
+    const row=document.createElement("div");row.className="track";
+    const info=document.createElement("div");info.className="trackinfo";
+    const title=document.createElement("div");title.className="tracktitle";title.textContent=p.name;
+    const sub=document.createElement("div");sub.className="trackartist";sub.textContent="Playlist";
+    info.append(title,sub);
+    const del=document.createElement("button");del.className="secondary";del.textContent="Delete";del.onclick=()=>deletePlaylist(p.id);
+    row.append(info,del);box.append(row);
+  });
+}
+function safeText(value){return String(value??"")}
+function renderTracks(tracks){
+  const box=document.getElementById("results");box.innerHTML="";
+  if(!tracks.length){box.innerHTML='<div class="panel empty">No tracks found. Try another search.</div>';return}
+  tracks.forEach(track=>{
+    const card=document.createElement("div");card.className="track";
+    const img=document.createElement("img");img.className="cover";img.alt="Album cover";img.src=track.album_image||track.image||"";
+    const info=document.createElement("div");info.className="trackinfo";
+    const title=document.createElement("div");title.className="tracktitle";title.textContent=safeText(track.name);
+    const artist=document.createElement("div");artist.className="trackartist";artist.textContent=safeText(track.artist_name);
+    const actions=document.createElement("div");actions.className="trackactions";
+    const play=document.createElement("button");play.textContent="▶ Play";
+    play.onclick=()=>playTrack(track);
+    const link=document.createElement("a");link.href="https://www.jamendo.com/track/"+encodeURIComponent(track.id);link.target="_blank";link.rel="noopener";link.textContent="Jamendo track page ↗";
+    actions.append(play,link);info.append(title,artist,actions);card.append(img,info);box.append(card);
+  });
+}
+async function searchMusic(){
+  const q=document.getElementById("query").value.trim();
+  const message=document.getElementById("searchMessage"),box=document.getElementById("results");
+  if(!q){toast("Enter a song, artist or genre first.");return}
+  message.style.display="block";message.textContent="Searching Jamendo...";
+  box.innerHTML="";
+  const btn=document.getElementById("searchBtn");btn.disabled=true;btn.textContent="Wait...";
+  try{
+    const params=new URLSearchParams({
+      client_id:JAMENDO_CLIENT_ID,format:"json",limit:"20",search:q,
+      include:"licenses",audioformat:"mp32"
+    });
+    const response=await fetch(API+"?"+params.toString());
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const data=await response.json();
+    if(data.headers?.status!=="success")throw new Error(data.headers?.error_message||"API error");
+    message.textContent="Found "+(data.results_count||data.results.length)+" result(s) on Jamendo.";
+    renderTracks(data.results||[]);
+  }catch(error){
+    message.textContent="Search could not load. Check your internet connection and try again.";
+    console.error(error);
+  }finally{btn.disabled=false;btn.textContent="Search"}
+}
+function playTrack(track){
+  if(!track.audio){toast("Stream URL is not available for this track.");return}
+  const player=document.getElementById("audioPlayer");
+  document.getElementById("nowTitle").textContent=safeText(track.name);
+  document.getElementById("nowArtist").textContent=safeText(track.artist_name);
+  document.getElementById("playerPanel").style.display="block";
+  player.src=track.audio;
+  player.play().catch(()=>toast("Playback was blocked. Tap Play on the audio player."));
+  document.getElementById("playerPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+document.getElementById("query").addEventListener("keydown",e=>{if(e.key==="Enter")searchMusic()});
+renderPlaylists();
+</script>
+</body>
+</html>
