@@ -1,288 +1,1013 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100b18">
-<title>MUSICO</title>
+<title>MUSICO 2.0</title>
+
 <style>
-:root{--bg:#100b18;--panel:#1d1528;--panel2:#281b37;--purple:#a66aff;--purple2:#c49aff;--muted:#aaa0b7;--line:#39294b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 18px 16px;background:#191123;border-bottom:1px solid var(--line)}
-.logo{font-size:29px;font-weight:800;color:var(--purple2)}
-.tagline{font-size:12px;color:var(--muted);margin-top:4px}
-main{max-width:760px;margin:auto;padding:18px 16px 180px}
-.screen{display:none}.screen.active{display:block}
-.hero{padding:22px;border-radius:20px;background:linear-gradient(135deg,#51227e,#241331);border:1px solid #694294}
-.hero h2{margin:0 0 8px;font-size:23px}.hero p{margin:0;color:#e1d5ed;line-height:1.5;font-size:14px}
-h2{font-size:21px;margin:24px 0 13px}h3{margin:0 0 7px;font-size:16px}
-.muted,.small{color:var(--muted);font-size:13px;line-height:1.5}
-.panel,.track{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:16px;margin-top:12px}
-.searchrow{display:flex;gap:8px}
-input{min-width:0;width:100%;background:#21182d;color:white;border:1px solid #49365d;border-radius:12px;padding:14px;font-size:15px;outline:none}
-input:focus{border-color:var(--purple)}
-button{border:0;border-radius:12px;background:var(--purple);color:white;font-weight:700;padding:12px 16px;font-size:14px;cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}
-button.secondary{background:#352443;border:1px solid #59416f}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:4px;padding:10px 6px calc(10px + env(safe-area-inset-bottom));background:#1b1325;border-top:1px solid var(--line);z-index:8}
-nav button{background:transparent;color:var(--muted);padding:9px 8px;flex:1}
-nav button.active{color:var(--purple2);background:#30203f}
-.track{display:flex;gap:12px;align-items:center}
-.cover{width:62px;height:62px;flex:none;object-fit:cover;border-radius:10px;background:#352443}
-.trackinfo{min-width:0;flex:1}
-.tracktitle{font-weight:700;overflow-wrap:anywhere}
-.trackartist{font-size:13px;color:var(--muted);margin-top:5px}
-.trackactions{display:flex;gap:6px;align-items:center;margin-top:9px;flex-wrap:wrap}
-.trackactions button{padding:9px 12px}
-.trackactions a{color:var(--purple2);font-size:12px}
-.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:13px}
-#toast{position:fixed;left:50%;bottom:145px;transform:translateX(-50%);background:#352443;border:1px solid #62467c;padding:10px 15px;border-radius:12px;font-size:13px;display:none;z-index:15;max-width:90%;text-align:center}
-.player{display:none;background:linear-gradient(160deg,#30203f,#1b1325);border:1px solid #60447b;border-radius:20px;padding:18px;margin-top:16px;text-align:center}
-.playerCover{width:min(62vw,230px);height:min(62vw,230px);object-fit:cover;border-radius:18px;background:#352443;box-shadow:0 12px 35px #0008}
-.playerTitle{font-size:19px;font-weight:800;margin-top:16px;overflow-wrap:anywhere}
-.playerArtist{color:var(--muted);font-size:14px;margin-top:6px}
-.progressWrap{margin:20px 0 10px}
-input[type=range]{padding:0;accent-color:var(--purple);cursor:pointer}
-.timeRow{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
-.controls{display:flex;justify-content:center;align-items:center;gap:18px;margin:15px 0}
-.controls button{border-radius:50%;width:48px;height:48px;padding:0;background:#352443;font-size:18px}
-.controls button.mainPlay{width:62px;height:62px;background:var(--purple);font-size:25px;color:white}
-.playerNote{color:var(--muted);font-size:11px;line-height:1.4}
-.mini{display:none;position:fixed;left:10px;right:10px;bottom:73px;z-index:7;background:#2a1d38;border:1px solid #60447b;border-radius:14px;padding:9px 11px;align-items:center;gap:10px;box-shadow:0 8px 24px #0008}
-.mini img{width:42px;height:42px;border-radius:8px;object-fit:cover;background:#352443}
-.miniInfo{min-width:0;flex:1}
-.miniTitle{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.miniArtist{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
-.mini button{padding:8px 12px;font-size:17px}
-@media(min-width:600px){main{padding-top:25px}.hero{padding:30px}.mini{max-width:740px;left:50%;right:auto;width:calc(100% - 32px);transform:translateX(-50%)}}
+:root{
+  --bg:#100b18;
+  --panel:#1d1528;
+  --panel2:#281d38;
+  --purple:#a66aff;
+  --light:#c49aff;
+  --text:#fff;
+  --muted:#aaa0b8;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  padding-bottom:150px;
+}
+header{
+  padding:18px 18px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font-size:25px;
+  font-weight:800;
+  color:var(--light);
+}
+.logo span{color:white}
+.page{
+  display:none;
+  padding:12px 16px 25px;
+}
+.page.active{display:block}
+h2{font-size:23px;margin:12px 0}
+h3{font-size:17px;margin:18px 0 10px}
+p{color:var(--muted);line-height:1.5}
+.panel{
+  background:var(--panel);
+  padding:16px;
+  border-radius:16px;
+  margin:12px 0;
+}
+.hero{
+  background:linear-gradient(135deg,#38205a,#171020);
+  border-radius:20px;
+  padding:22px;
+  margin-top:10px;
+}
+.hero h2{font-size:26px;margin:5px 0}
+button{
+  border:0;
+  background:var(--purple);
+  color:white;
+  padding:11px 16px;
+  border-radius:25px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  color:white;
+}
+button.danger{background:#8b304c}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid #49365e;
+  background:#171020;
+  color:white;
+  outline:none;
+  margin:7px 0;
+}
+input::placeholder,textarea::placeholder{color:#887d96}
+.track{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--panel);
+  padding:10px;
+  margin:9px 0;
+  border-radius:14px;
+}
+.cover{
+  width:52px;
+  height:52px;
+  border-radius:10px;
+  object-fit:cover;
+  background:var(--panel2);
+  flex-shrink:0;
+}
+.track-info{flex:1;min-width:0}
+.track-info strong,.track-info small{
+  display:block;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.track-info small{
+  color:var(--muted);
+  margin-top:5px;
+}
+.track button{padding:9px 12px}
+.nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:space-around;
+  background:#181020;
+  border-top:1px solid #342344;
+  padding:10px 2px 18px;
+  z-index:10;
+}
+.nav button{
+  background:transparent;
+  color:var(--muted);
+  padding:7px 5px;
+  font-size:11px;
+  border-radius:10px;
+}
+.nav button.active{color:var(--light)}
+.nav span{display:block;font-size:20px;margin-bottom:4px}
+#miniPlayer{
+  position:fixed;
+  bottom:67px;
+  left:9px;
+  right:9px;
+  background:#30213f;
+  border:1px solid #51366c;
+  border-radius:14px;
+  padding:10px;
+  display:none;
+  align-items:center;
+  gap:10px;
+  z-index:9;
+}
+#miniPlayer .miniInfo{flex:1;min-width:0}
+#miniPlayer strong,#miniPlayer small{
+  display:block;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+#miniPlayer small{color:var(--muted);margin-top:4px}
+#miniPlayer button{padding:8px 12px}
+#playerBox{
+  background:linear-gradient(160deg,#302044,#171020);
+  padding:20px;
+  border-radius:20px;
+  text-align:center;
+  margin-top:15px;
+}
+#playerCover{
+  width:210px;
+  height:210px;
+  max-width:75%;
+  object-fit:cover;
+  border-radius:18px;
+  margin:12px auto;
+  display:block;
+  background:var(--panel2);
+}
+#progress{width:100%;accent-color:var(--purple)}
+.playerButtons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin:15px 0;
+}
+.playerButtons button{font-size:18px}
+.timeRow{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:12px;
+}
+.setting{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 4px;
+  border-bottom:1px solid #342344;
+  cursor:pointer;
+}
+.setting small{display:block;color:var(--muted);margin-top:4px}
+.avatar{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background:var(--panel2);
+  border:3px solid var(--purple);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  font-weight:bold;
+  overflow:hidden;
+  margin:auto;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profileTop{text-align:center;padding:20px}
+.statGrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+.stat{
+  background:var(--panel2);
+  padding:13px 5px;
+  text-align:center;
+  border-radius:13px;
+}
+.stat strong{display:block;font-size:20px;color:var(--light)}
+.stat small{color:var(--muted);font-size:11px}
+.hidden{display:none!important}
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:25px 10px;
+}
 </style>
 </head>
+
 <body>
-<header><div class="logo">♫ MUSICO</div><div class="tagline">Your Music. Your World.</div></header>
-<main>
-<section id="home" class="screen active">
+
+<header>
+  <div class="logo">♫ <span>MUSICO</span> 2.0</div>
+  <div style="color:var(--muted);font-size:12px">Your music. Your world.</div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page active">
   <div class="hero">
-    <h2>Music has no borders. 🌍</h2>
-    <p>Discover independent music from around the world with MUSICO. A fresh music experience is on its way.</p>
-    <div class="actions"><button onclick="go('search')">Explore music</button><button class="secondary" onclick="go('library')">Your library</button></div>
+    <p>WELCOME TO MUSICO 2.0</p>
+    <h2>Your music.<br>Your world.</h2>
+    <p>Discover music from around the world.</p>
+    <button onclick="go('search')">Explore Music</button>
   </div>
-  <h2>Made for music lovers</h2>
-  <div class="panel"><h3>🌍 Worldwide discovery</h3><p class="muted">Explore tracks from Jamendo's independent music catalogue. It does not include every commercial or Bollywood release.</p></div>
-  <div class="panel"><h3>🚫 Ad-free goal</h3><p class="muted">MUSICO is planned as an ad-free experience. This prototype does not insert ads.</p></div>
-  <div class="panel"><h3>🎧 Your personal library</h3><p class="muted">Create playlists on this device. Jamendo API content is streamed, not saved for offline listening.</p></div>
+
+  <h3>Recently Played</h3>
+  <div id="homeRecent" class="empty">Your recently played songs will appear here.</div>
+
+  <h3>Your Playlists</h3>
+  <div id="homePlaylists" class="empty">Create your first playlist in Library.</div>
 </section>
-<section id="search" class="screen">
-  <h2>Search music 🔎</h2>
-  <div class="searchrow"><input id="query" type="search" placeholder="Song, artist, genre..." autocomplete="off"><button id="searchBtn" onclick="searchMusic()">Search</button></div>
-  <p class="small">Searches Jamendo's independent music catalogue. Some mainstream songs may not be available.</p>
-  <div id="searchMessage" class="panel empty">Type a song, artist or genre to search.</div>
-  <div id="results"></div>
-  <div id="playerPanel" class="player">
-    <img id="playerCover" class="playerCover" alt="Album cover">
-    <div id="nowTitle" class="playerTitle">Nothing playing</div>
-    <div id="nowArtist" class="playerArtist"></div>
-    <div class="progressWrap">
-      <input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Song progress">
-      <div class="timeRow"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div>
+
+<!-- SEARCH -->
+<section id="search" class="page">
+  <h2>Search Music</h2>
+  <p>Discover independent music from Jamendo.</p>
+  <input id="onlineSearch" type="search"
+    placeholder="Search Hindi, Bollywood songs...">
+  <button onclick="searchMusic()">Search</button>
+  <div id="onlineResults"></div>
+</section>
+
+<!-- LIBRARY -->
+<section id="library" class="page">
+  <h2>Your Library</h2>
+  <button onclick="createPlaylist()">＋ Create Playlist</button>
+  <div id="playlistList"></div>
+
+  <div id="playlistView" class="hidden">
+    <div class="panel">
+      <button class="secondary" onclick="closePlaylist()">← Back</button>
+      <h2 id="playlistTitle">Playlist</h2>
+      <button class="secondary" onclick="renamePlaylist()">Rename</button>
+      <button class="danger" onclick="deletePlaylist()">Delete</button>
     </div>
-    <div class="controls">
-      <button id="prevBtn" aria-label="Previous track">⏮</button>
-      <button id="toggleBtn" class="mainPlay" aria-label="Play">▶</button>
-      <button id="nextBtn" aria-label="Next track">⏭</button>
+    <div id="playlistSongs"></div>
+  </div>
+
+  <h3>Recently Played</h3>
+  <div id="recentList" class="empty">No recently played songs yet.</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <h2>About MUSICO 2.0</h2>
+  <div class="panel">
+    <h3>♫ MUSICO 2.0</h3>
+    <p>Your music. Your world.</p>
+    <p>A music discovery project made for music lovers.</p>
+    <p>Version 2.0</p>
+  </div>
+</section>
+
+<!-- ACCOUNT -->
+<section id="account" class="page">
+  <h2>Local Account</h2>
+
+  <div id="accountSetup" class="panel">
+    <div class="profileTop">
+      <div class="avatar">♫</div>
+      <h3>Create Your Local Profile</h3>
+      <p>Your profile is saved on this device.</p>
     </div>
-    <div class="playerNote">Music provided by Jamendo. Visit each track page for creator and licence information.</div>
+    <input id="accountNameInput" placeholder="Choose a username">
+    <label>Profile Photo (optional)</label>
+    <input id="accountPhotoInput" type="file" accept="image/*">
+    <button onclick="createLocalAccount()" style="width:100%">
+      Create Account
+    </button>
+  </div>
+
+  <div id="accountDashboard" class="hidden">
+    <div class="panel profileTop">
+      <div class="avatar" id="accountAvatar">♫</div>
+      <h2 id="accountUsername">Username</h2>
+      <p>Local MUSICO Member</p>
+      <button class="secondary" onclick="editProfile()">Edit Profile</button>
+    </div>
+
+    <h3>Listening Stats</h3>
+    <div class="statGrid">
+      <div class="stat"><strong id="statPlayed">0</strong><small>Played</small></div>
+      <div class="stat"><strong id="statPlaylists">0</strong><small>Playlists</small></div>
+      <div class="stat"><strong id="statRecent">0</strong><small>Recent</small></div>
+    </div>
+
+    <h3>Your Updates</h3>
+    <div class="panel" id="accountUpdates">
+      <p>No updates yet.</p>
+    </div>
+
+    <h3>Account Menu</h3>
+    <div class="panel">
+      <div class="setting" onclick="openAccountSettings()">
+        <div>Settings & Privacy<small>Manage your local account</small></div>
+        <span>›</span>
+      </div>
+      <div class="setting" onclick="showAccountRecent()">
+        <div>Recently Played<small>Your listening history</small></div>
+        <span>›</span>
+      </div>
+      <div class="setting" onclick="logoutLocalAccount()">
+        <div>Log Out<small>Leave this local profile</small></div>
+        <span>›</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="accountSettings" class="hidden">
+    <div class="panel">
+      <button class="secondary" onclick="backToAccount()">← Back</button>
+      <h2>Settings & Privacy</h2>
+
+      <div class="setting"><div>Account Settings<small>Profile details</small></div><span>›</span></div>
+      <div class="setting"><div>Content & Display<small>App appearance</small></div><span>›</span></div>
+      <div class="setting"><div>Privacy & Social<small>Local profile privacy</small></div><span>›</span></div>
+      <div class="setting"><div>Playback Settings<small>Music player</small></div><span>›</span></div>
+      <div class="setting"><div>Notifications<small>App notifications</small></div><span>›</span></div>
+      <div class="setting"><div>Apps & Devices<small>Device information</small></div><span>›</span></div>
+      <div class="setting"><div>Data-saving<small>Data usage</small></div><span>›</span></div>
+      <div class="setting"><div>Media Quality<small>Streaming quality</small></div><span>›</span></div>
+    </div>
+  </div>
+
+  <div id="accountRecent" class="hidden">
+    <div class="panel">
+      <button class="secondary" onclick="backToAccount()">← Back</button>
+      <h3>Recently Played</h3>
+      <div id="accountRecentList"></div>
+    </div>
   </div>
 </section>
-<section id="library" class="screen">
-  <h2>Your library 🎵</h2>
-  <div class="panel"><h3>Your playlists</h3><p class="muted">Playlist names are saved in this browser on this device.</p>
-    <div class="actions"><button onclick="createPlaylist()">＋ Create playlist</button></div><div id="playlists"></div>
+
+<!-- FULL PLAYER -->
+<section id="player" class="page">
+  <button class="secondary" onclick="go('home')">← Back</button>
+  <div id="playerBox">
+    <img id="playerCover" src="" alt="Album cover">
+    <h2 id="playerTitle">No song selected</h2>
+    <p id="playerArtist">Choose a song to play</p>
+
+    <input id="progress" type="range" min="0" max="100" value="0">
+    <div class="timeRow">
+      <span id="currentTime">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+
+    <div class="playerButtons">
+      <button class="secondary" onclick="previousTrack()">⏮</button>
+      <button onclick="togglePlay()" id="mainPlayButton">▶</button>
+      <button class="secondary" onclick="nextTrack()">⏭</button>
+    </div>
   </div>
 </section>
-<section id="about" class="screen">
-  <h2>About MUSICO</h2>
-  <div class="panel"><h3>MUSICO 2.0</h3><p class="muted">An independent new project. The old MUSICO project is separate and will not be changed by this file.</p>
-  <p class="small">Music search and streaming in this prototype are powered by Jamendo. Track rights and permitted uses depend on each track's licence and Jamendo's API terms.</p>
+
+<!-- MINI PLAYER -->
+<div id="miniPlayer">
+  <div class="miniInfo" onclick="go('player')">
+    <strong id="miniTitle">No song playing</strong>
+    <small id="miniArtist">Choose a song</small>
   </div>
-</section>
-</main>
-<div id="miniPlayer" class="mini">
-  <img id="miniCover" alt="">
-  <div class="miniInfo"><div id="miniTitle" class="miniTitle">Nothing playing</div><div id="miniArtist" class="miniArtist"></div></div>
-  <button id="miniToggle" aria-label="Play or pause">▶</button>
+  <button onclick="togglePlay()" id="miniPlayButton">▶</button>
+  <button class="secondary" onclick="go('player')">⌃</button>
 </div>
-<nav>
-  <button class="active" data-page="home" onclick="go('home')">⌂ Home</button>
-  <button data-page="search" onclick="go('search')">⌕ Search</button>
-  <button data-page="library" onclick="go('library')">♫ Library</button>
-  <button data-page="about" onclick="go('about')">ⓘ About</button>
-</nav>
-<div id="toast" role="status"></div>
+
+<!-- AUDIO -->
 <audio id="audioPlayer" preload="none"></audio>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="nav">
+  <button class="active" onclick="go('home')" data-page="home">
+    <span>⌂</span>Home
+  </button>
+  <button onclick="go('search')" data-page="search">
+    <span>⌕</span>Search
+  </button>
+  <button onclick="go('library')" data-page="library">
+    <span>▤</span>Library
+  </button>
+  <button onclick="go('about')" data-page="about">
+    <span>ⓘ</span>About
+  </button>
+  <button onclick="go('account')" data-page="account">
+    <span>♙</span>Account
+  </button>
+</nav>
+
 <script>
-/* Jamendo read-only public client ID. Never put a client secret in this file. */
+  
 const JAMENDO_CLIENT_ID = "eaec79e8";
 const STORAGE_KEY = "musico20_playlists";
-const API = "https://api.jamendo.com/v3.0/tracks/";
+const RECENT_KEY = "musico20_recent";
+const ACCOUNT_KEY = "musico20_local_account";
+
+let playlists = loadData();
+let currentPlaylist = null;
+let currentTrackList = [];
+let currentTrackIndex = -1;
+let currentTrack = null;
+let playedCount = 0;
+
 const audio = document.getElementById("audioPlayer");
-let currentTracks = [];
-let currentIndex = -1;
-let isSeeking = false;
 
 function go(page){
-  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===page));
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  if(page==="library")renderPlaylists();
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const target = document.getElementById(page);
+  if(target) target.classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
+  });
+
+  if(page==="library") renderLibrary();
+  if(page==="home") renderHome();
+  if(page==="account") renderAccount();
 }
+
 function toast(message){
-  const el=document.getElementById("toast");el.textContent=message;el.style.display="block";
-  clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2600);
+  alert(message);
 }
-function loadPlaylists(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){return []}}
-function savePlaylists(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
-function createPlaylist(){
-  const name=prompt("Enter playlist name:");if(!name||!name.trim())return;
-  const items=loadPlaylists();items.push({id:Date.now(),name:name.trim()});savePlaylists(items);renderPlaylists();toast("Playlist created!");
-}
-function deletePlaylist(id){
-  if(!confirm("Delete this playlist?"))return;
-  savePlaylists(loadPlaylists().filter(p=>p.id!==id));renderPlaylists();toast("Playlist deleted.");
-}
-function renderPlaylists(){
-  const box=document.getElementById("playlists"),items=loadPlaylists();box.innerHTML="";
-  if(!items.length){box.innerHTML='<div class="empty">No playlists yet. Create your first playlist!</div>';return}
-  items.forEach(p=>{
-    const row=document.createElement("div");row.className="track";
-    const info=document.createElement("div");info.className="trackinfo";
-    const title=document.createElement("div");title.className="tracktitle";title.textContent=p.name;
-    const sub=document.createElement("div");sub.className="trackartist";sub.textContent="Playlist";
-    info.append(title,sub);
-    const del=document.createElement("button");del.className="secondary";del.textContent="Delete";del.onclick=()=>deletePlaylist(p.id);
-    row.append(info,del);box.append(row);
-  });
-}
-function safeText(value){return String(value??"")}
-function coverFor(track){return track.album_image||track.image||""}
-function renderTracks(tracks){
-  const box=document.getElementById("results");box.innerHTML="";
-  if(!tracks.length){box.innerHTML='<div class="panel empty">No tracks found. Try another search.</div>';return}
-  tracks.forEach((track,index)=>{
-    const card=document.createElement("div");card.className="track";
-    const img=document.createElement("img");img.className="cover";img.alt="Album cover";img.src=coverFor(track);
-    const info=document.createElement("div");info.className="trackinfo";
-    const title=document.createElement("div");title.className="tracktitle";title.textContent=safeText(track.name);
-    const artist=document.createElement("div");artist.className="trackartist";artist.textContent=safeText(track.artist_name);
-    const actions=document.createElement("div");actions.className="trackactions";
-    const play=document.createElement("button");play.textContent="▶ Play";
-    play.onclick=()=>playTrack(index);
-    const link=document.createElement("a");link.href="https://www.jamendo.com/track/"+encodeURIComponent(track.id);link.target="_blank";link.rel="noopener";link.textContent="Jamendo track page ↗";
-    actions.append(play,link);info.append(title,artist,actions);card.append(img,info);box.append(card);
-  });
-}
-async function searchMusic(){
-  const q=document.getElementById("query").value.trim();
-  const message=document.getElementById("searchMessage"),box=document.getElementById("results");
-  if(!q){toast("Enter a song, artist or genre first.");return}
-  message.style.display="block";message.textContent="Searching Jamendo...";
-  box.innerHTML="";
-  const btn=document.getElementById("searchBtn");btn.disabled=true;btn.textContent="Wait...";
+
+function loadData(){
   try{
-    const params=new URLSearchParams({
-      client_id:JAMENDO_CLIENT_ID,format:"json",limit:"20",search:q,
-      include:"licenses",audioformat:"mp32"
-    });
-    const response=await fetch(API+"?"+params.toString());
-    if(!response.ok)throw new Error("HTTP "+response.status);
-    const data=await response.json();
-    if(data.headers?.status!=="success")throw new Error(data.headers?.error_message||"API error");
-    currentTracks=data.results||[];
-    message.textContent="Found "+(data.results_count||currentTracks.length)+" result(s) on Jamendo.";
-    renderTracks(currentTracks);
-  }catch(error){
-    message.textContent="Search could not load. Check your internet connection and try again.";
-    console.error(error);
-  }finally{btn.disabled=false;btn.textContent="Search"}
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  }catch(e){return []}
 }
+
+function saveData(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(playlists));
+}
+
+function loadRecent(){
+  try{
+    return JSON.parse(localStorage.getItem(RECENT_KEY)) || [];
+  }catch(e){return []}
+}
+
+function saveRecent(items){
+  localStorage.setItem(RECENT_KEY,JSON.stringify(items.slice(0,30)));
+}
+
+function safeText(value){
+  return String(value || "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function coverFor(track){
+  return track.image || "data:image/svg+xml,"+
+    encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#382454"/><text x="50" y="65" text-anchor="middle" font-size="55" fill="#c49aff">♫</text></svg>');
+}
+
+function trackForStorage(track){
+  return {
+    id:track.id,
+    name:track.name,
+    artist_name:track.artist_name,
+    image:track.image,
+    audio:track.audio
+  };
+}
+
+function createPlaylist(){
+  const name=prompt("Enter playlist name:");
+  if(!name || !name.trim()) return;
+
+  playlists.push({
+    id:Date.now(),
+    name:name.trim(),
+    songs:[]
+  });
+  saveData();
+  renderLibrary();
+  renderHome();
+}
+
+function renderLibrary(){
+  const list=document.getElementById("playlistList");
+  const view=document.getElementById("playlistView");
+
+  if(currentPlaylist){
+    list.classList.add("hidden");
+    view.classList.remove("hidden");
+    renderPlaylistSongs();
+    return;
+  }
+
+  list.classList.remove("hidden");
+  view.classList.add("hidden");
+
+  if(!playlists.length){
+    list.innerHTML='<div class="empty">No playlists yet. Create one!</div>';
+    return;
+  }
+
+  list.innerHTML=playlists.map(p=>`
+    <div class="panel" onclick="openPlaylist(${p.id})">
+      <strong>♫ ${safeText(p.name)}</strong>
+      <p>${p.songs.length} songs</p>
+    </div>
+  `).join("");
+}
+
+function openPlaylist(id){
+  currentPlaylist=playlists.find(p=>p.id===id);
+  if(!currentPlaylist) return;
+  document.getElementById("playlistTitle").textContent=currentPlaylist.name;
+  renderLibrary();
+}
+
+function closePlaylist(){
+  currentPlaylist=null;
+  renderLibrary();
+}
+
+function renderPlaylistSongs(){
+  const box=document.getElementById("playlistSongs");
+  if(!currentPlaylist) return;
+
+  document.getElementById("playlistTitle").textContent=currentPlaylist.name;
+
+  if(!currentPlaylist.songs.length){
+    box.innerHTML='<div class="empty">This playlist is empty. Search music and add songs.</div>';
+    return;
+  }
+
+  box.innerHTML=currentPlaylist.songs.map((song,index)=>`
+    <div class="track">
+      <img class="cover" src="${coverFor(song)}">
+      <div class="track-info">
+        <strong>${safeText(song.name)}</strong>
+        <small>${safeText(song.artist_name)}</small>
+      </div>
+      <button onclick="playPlaylistSong(${index})">▶</button>
+      <button class="secondary" onclick="removePlaylistSong(${index})">✕</button>
+    </div>
+  `).join("");
+}
+
+function renamePlaylist(){
+  if(!currentPlaylist) return;
+  const name=prompt("New playlist name:",currentPlaylist.name);
+  if(!name || !name.trim()) return;
+  currentPlaylist.name=name.trim();
+  saveData();
+  renderLibrary();
+  renderHome();
+}
+
+function deletePlaylist(){
+  if(!currentPlaylist) return;
+  if(!confirm("Delete this playlist?")) return;
+
+  playlists=playlists.filter(p=>p.id!==currentPlaylist.id);
+  currentPlaylist=null;
+  saveData();
+  renderLibrary();
+  renderHome();
+}
+
+function removePlaylistSong(index){
+  if(!currentPlaylist) return;
+  currentPlaylist.songs.splice(index,1);
+  saveData();
+  renderPlaylistSongs();
+}
+
+function addToPlaylist(track){
+  if(!playlists.length){
+    toast("Create a playlist first in Library.");
+    return;
+  }
+
+  const names=playlists.map((p,i)=>`${i+1}. ${p.name}`).join("\n");
+  const choice=prompt("Choose playlist number:\n"+names);
+  const index=Number(choice)-1;
+
+  if(!Number.isInteger(index) || !playlists[index]){
+    toast("Invalid playlist selection.");
+    return;
+  }
+
+  const song=trackForStorage(track);
+  const already=playlists[index].songs.some(s=>s.id===song.id);
+
+  if(already){
+    toast("Song already exists in this playlist.");
+    return;
+  }
+
+  playlists[index].songs.push(song);
+  saveData();
+  toast("Song added to playlist.");
+  renderLibrary();
+  renderHome();
+}
+
+function makeTrackCard(track,index){
+  return `
+    <div class="track">
+      <img class="cover" src="${coverFor(track)}">
+      <div class="track-info">
+        <strong>${safeText(track.name)}</strong>
+        <small>${safeText(track.artist_name)}</small>
+      </div>
+      <button onclick="playSearchTrack(${index})">▶</button>
+      <button class="secondary" onclick="addSearchTrack(${index})">＋</button>
+    </div>
+  `;
+}
+
+function renderTracks(tracks,elementId){
+  const box=document.getElementById(elementId);
+  if(!tracks.length){
+    box.innerHTML='<div class="empty">No songs found.</div>';
+    return;
+  }
+  box.innerHTML=tracks.map((track,index)=>makeTrackCard(track,index)).join("");
+}
+
+let searchTracks=[];
+
+async function searchMusic(){
+  const query=document.getElementById("onlineSearch").value.trim();
+  const results=document.getElementById("onlineResults");
+
+  if(!query){
+    toast("Enter a song or artist name.");
+    return;
+  }
+
+  results.innerHTML='<div class="empty">Searching music...</div>';
+
+  try{
+    const url="https://api.jamendo.com/v3.0/tracks/"+
+      "?client_id="+encodeURIComponent(JAMENDO_CLIENT_ID)+
+      "&format=json"+
+      "&limit=25"+
+      "&search="+encodeURIComponent(query)+
+      "&audioformat=mp32";
+
+    const response=await fetch(url);
+    if(!response.ok) throw new Error("Search request failed");
+
+    const data=await response.json();
+    searchTracks=data.results || [];
+
+    if(!searchTracks.length){
+      results.innerHTML='<div class="empty">No tracks found. Try another search.</div>';
+      return;
+    }
+
+    renderTracks(searchTracks,"onlineResults");
+  }catch(error){
+    results.innerHTML='<div class="empty">Music search failed. Check your internet connection and try again.</div>';
+  }
+}
+
+function playSearchTrack(index){
+  if(!searchTracks[index]) return;
+  currentTrackList=searchTracks;
+  currentTrackIndex=index;
+  playTrack(searchTracks[index]);
+}
+
+function addSearchTrack(index){
+  if(searchTracks[index]) addToPlaylist(searchTracks[index]);
+}
+
+function playPlaylistSong(index){
+  if(!currentPlaylist) return;
+  currentTrackList=currentPlaylist.songs;
+  currentTrackIndex=index;
+  playTrack(currentPlaylist.songs[index]);
+}
+
 function formatTime(seconds){
-  if(!Number.isFinite(seconds)||seconds<0)return "0:00";
-  const mins=Math.floor(seconds/60),secs=Math.floor(seconds%60);
+  if(!Number.isFinite(seconds)) return "0:00";
+  const mins=Math.floor(seconds/60);
+  const secs=Math.floor(seconds%60);
   return mins+":"+String(secs).padStart(2,"0");
 }
+
 function updatePlayButtons(){
-  const playing=!audio.paused;
-  document.getElementById("toggleBtn").textContent=playing?"Ⅱ":"▶";
-  document.getElementById("miniToggle").textContent=playing?"Ⅱ":"▶";
-  document.getElementById("toggleBtn").setAttribute("aria-label",playing?"Pause":"Play");
+  const playing=!audio.paused && !!audio.src;
+  document.getElementById("mainPlayButton").textContent=playing?"Ⅱ":"▶";
+  document.getElementById("miniPlayButton").textContent=playing?"Ⅱ":"▶";
 }
+
 function updateTrackUI(track){
-  const title=safeText(track.name),artist=safeText(track.artist_name),cover=coverFor(track);
-  document.getElementById("nowTitle").textContent=title;
-  document.getElementById("nowArtist").textContent=artist;
-  document.getElementById("playerCover").src=cover;
-  document.getElementById("miniTitle").textContent=title;
-  document.getElementById("miniArtist").textContent=artist;
-  document.getElementById("miniCover").src=cover;
-  document.getElementById("playerPanel").style.display="block";
+  document.getElementById("playerTitle").textContent=track.name || "Unknown song";
+  document.getElementById("playerArtist").textContent=track.artist_name || "Unknown artist";
+  document.getElementById("playerCover").src=coverFor(track);
+
+  document.getElementById("miniTitle").textContent=track.name || "Unknown song";
+  document.getElementById("miniArtist").textContent=track.artist_name || "Unknown artist";
   document.getElementById("miniPlayer").style.display="flex";
 }
-function playTrack(index){
-  const track=currentTracks[index];
-  if(!track||!track.audio){toast("Stream URL is not available for this track.");return}
-  currentIndex=index;
-  updateTrackUI(track);
+
+function addToRecentlyPlayed(track){
+  const song=trackForStorage(track);
+  const items=loadRecent().filter(s=>s.id!==song.id);
+  items.unshift(song);
+  saveRecent(items);
+  renderRecent();
+  renderHome();
+}
+
+function renderRecent(){
+  const items=loadRecent();
+  const html=items.length
+    ?items.map((song,index)=>`
+      <div class="track">
+        <img class="cover" src="${coverFor(song)}">
+        <div class="track-info">
+          <strong>${safeText(song.name)}</strong>
+          <small>${safeText(song.artist_name)}</small>
+        </div>
+        <button onclick="playRecent(${index})">▶</button>
+      </div>
+    `).join("")
+    :'<div class="empty">No recently played songs yet.</div>';
+
+  document.getElementById("recentList").innerHTML=html;
+  document.getElementById("homeRecent").innerHTML=html;
+  document.getElementById("accountRecentList").innerHTML=html;
+}
+
+function playRecent(index){
+  const items=loadRecent();
+  if(!items[index]) return;
+  currentTrackList=items;
+  currentTrackIndex=index;
+  playTrack(items[index]);
+}
+
+function renderHome(){
+  document.getElementById("homePlaylists").innerHTML=playlists.length
+    ?playlists.map(p=>`
+      <div class="panel" onclick="go('library');openPlaylist(${p.id})">
+        <strong>♫ ${safeText(p.name)}</strong>
+        <p>${p.songs.length} songs</p>
+      </div>
+    `).join("")
+    :'<div class="empty">Create your first playlist in Library.</div>';
+
+  renderRecent();
+}
+
+function playTrack(track){
+  if(!track || !track.audio){
+    toast("This track has no playable audio.");
+    return;
+  }
+
+  currentTrack=track;
   audio.src=track.audio;
   audio.load();
-  // play() is called directly from the user's tap to comply with browser playback rules.
+
+  updateTrackUI(track);
+  addToRecentlyPlayed(track);
+  playedCount++;
+  updateAccountStats();
+
+  go("player");
+
   const playPromise=audio.play();
-  if(playPromise&&typeof playPromise.catch==="function"){
-    playPromise.catch(error=>{
-      console.error("Playback error:",error);
-      toast("Could not play this track. Check the connection or try another song.");
+  if(playPromise && typeof playPromise.catch==="function"){
+    playPromise.catch(()=>{
       updatePlayButtons();
+      toast("Tap the play button to start playback.");
     });
   }
   updatePlayButtons();
-  document.getElementById("playerPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-function togglePlayback(){
-  if(!audio.src){toast("Choose a song first.");return}
+
+function togglePlay(){
+  if(!audio.src){
+    toast("Choose a song first.");
+    return;
+  }
+
   if(audio.paused){
-    const p=audio.play();
-    if(p&&p.catch)p.catch(()=>toast("Playback could not start. Try tapping Play again."));
-  }else audio.pause();
+    audio.play().catch(()=>toast("Playback could not start. Tap play again."));
+  }else{
+    audio.pause();
+  }
+  updatePlayButtons();
 }
-function playAdjacent(step){
-  if(!currentTracks.length||currentIndex<0){toast("Choose a song first.");return}
-  const next=currentIndex+step;
-  if(next<0||next>=currentTracks.length){toast("No more tracks in these results.");return}
-  playTrack(next);
+
+function nextTrack(){
+  if(!currentTrackList.length) return;
+  currentTrackIndex=(currentTrackIndex+1)%currentTrackList.length;
+  playTrack(currentTrackList[currentTrackIndex]);
 }
-document.getElementById("toggleBtn").addEventListener("click",togglePlayback);
-document.getElementById("miniToggle").addEventListener("click",togglePlayback);
-document.getElementById("prevBtn").addEventListener("click",()=>playAdjacent(-1));
-document.getElementById("nextBtn").addEventListener("click",()=>playAdjacent(1));
-document.getElementById("query").addEventListener("keydown",e=>{if(e.key==="Enter")searchMusic()});
+
+function previousTrack(){
+  if(!currentTrackList.length) return;
+  currentTrackIndex=(currentTrackIndex-1+currentTrackList.length)%currentTrackList.length;
+  playTrack(currentTrackList[currentTrackIndex]);
+}
+
 audio.addEventListener("play",updatePlayButtons);
 audio.addEventListener("pause",updatePlayButtons);
-audio.addEventListener("ended",()=>{if(currentIndex<currentTracks.length-1)playAdjacent(1);else updatePlayButtons()});
-audio.addEventListener("loadedmetadata",()=>{
-  document.getElementById("totalTime").textContent=formatTime(audio.duration);
-});
+audio.addEventListener("ended",nextTrack);
+
 audio.addEventListener("timeupdate",()=>{
-  if(!isSeeking&&Number.isFinite(audio.duration)&&audio.duration>0){
-    document.getElementById("seekBar").value=Math.round(audio.currentTime/audio.duration*1000);
-  }
+  if(!Number.isFinite(audio.duration)) return;
+  document.getElementById("progress").value=
+    audio.duration ? (audio.currentTime/audio.duration)*100 : 0;
   document.getElementById("currentTime").textContent=formatTime(audio.currentTime);
+  document.getElementById("duration").textContent=formatTime(audio.duration);
 });
-const seekBar=document.getElementById("seekBar");
-seekBar.addEventListener("input",()=>{isSeeking=true});
-seekBar.addEventListener("change",()=>{
-  if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=(Number(seekBar.value)/1000)*audio.duration;
-  isSeeking=false;
+
+document.getElementById("progress").addEventListener("input",event=>{
+  if(Number.isFinite(audio.duration)){
+    audio.currentTime=(Number(event.target.value)/100)*audio.duration;
+  }
 });
-renderPlaylists();
+  
+function loadAccount(){
+  try{
+    return JSON.parse(localStorage.getItem(ACCOUNT_KEY));
+  }catch(e){return null}
+}
+
+function saveAccount(account){
+  localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account));
+}
+
+function createLocalAccount(){
+  const name=document.getElementById("accountNameInput").value.trim();
+  const photoInput=document.getElementById("accountPhotoInput");
+
+  if(!name){
+    toast("Please enter a username.");
+    return;
+  }
+
+  const file=photoInput.files[0];
+
+  const finishCreation=(photo)=>{
+    const account={
+      username:name,
+      photo:photo || ""
+    };
+
+    saveAccount(account);
+    renderAccount();
+    toast("Your local profile has been created!");
+  };
+
+  if(file){
+    if(!file.type.startsWith("image/")){
+      toast("Please select an image file.");
+      return;
+    }
+
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const image=new Image();
+      image.onload=()=>{
+        const canvas=document.createElement("canvas");
+        const maxSize=300;
+        const scale=Math.min(1,maxSize/Math.max(image.width,image.height));
+
+        canvas.width=Math.round(image.width*scale);
+        canvas.height=Math.round(image.height*scale);
+
+        const ctx=canvas.getContext("2d");
+        ctx.drawImage(image,0,0,canvas.width,canvas.height);
+
+        finishCreation(canvas.toDataURL("image/jpeg",0.75));
+      };
+      image.onerror=()=>toast("Could not load this image.");
+      image.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  }else{
+    finishCreation("");
+  }
+}
+
+function renderAccount(){
+  const account=loadAccount();
+
+  document.getElementById("accountSetup").classList.toggle("hidden",!!account);
+  document.getElementById("accountDashboard").classList.toggle("hidden",!account);
+  document.getElementById("accountSettings").classList.add("hidden");
+  document.getElementById("accountRecent").classList.add("hidden");
+
+  if(!account) return;
+
+  document.getElementById("accountUsername").textContent=account.username;
+
+  const avatar=document.getElementById("accountAvatar");
+  avatar.innerHTML=account.photo
+    ?`<img src="${account.photo}" alt="Profile photo">`
+    :safeText(account.username.charAt(0).toUpperCase());
+
+  updateAccountStats();
+}
+
+function updateAccountStats(){
+  const account=loadAccount();
+  if(!account) return;
+
+  document.getElementById("statPlayed").textContent=playedCount;
+  document.getElementById("statPlaylists").textContent=playlists.length;
+  document.getElementById("statRecent").textContent=loadRecent().length;
+
+  const updates=document.getElementById("accountUpdates");
+  updates.innerHTML=`
+    <p>Welcome, ${safeText(account.username)}!</p>
+    <p>Your MUSICO 2.0 local profile is active on this device.</p>
+  `;
+}
+
+function editProfile(){
+  const account=loadAccount();
+  if(!account) return;
+
+  const newName=prompt("Enter your new username:",account.username);
+  if(newName && newName.trim()){
+    account.username=newName.trim();
+    saveAccount(account);
+    renderAccount();
+  }
+}
+
+function openAccountSettings(){
+  document.getElementById("accountDashboard").classList.add("hidden");
+  document.getElementById("accountSettings").classList.remove("hidden");
+}
+
+function showAccountRecent(){
+  document.getElementById("accountDashboard").classList.add("hidden");
+  document.getElementById("accountRecent").classList.remove("hidden");
+  renderRecent();
+}
+
+function backToAccount(){
+  document.getElementById("accountSettings").classList.add("hidden");
+  document.getElementById("accountRecent").classList.add("hidden");
+  document.getElementById("accountDashboard").classList.remove("hidden");
+}
+
+function logoutLocalAccount(){
+  if(!confirm("Log out from this local profile? Your saved playlists and history will remain on this device.")) return;
+
+  localStorage.removeItem(ACCOUNT_KEY);
+  renderAccount();
+  toast("Logged out from local profile.");
+}
+
+function initializeApp(){
+  renderLibrary();
+  renderHome();
+  renderRecent();
+  renderAccount();
+}
+
+initializeApp();
 </script>
+
 </body>
 </html>
