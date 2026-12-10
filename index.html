@@ -233,6 +233,103 @@ input::placeholder,textarea::placeholder{color:#887d96}
   color:var(--muted);
   padding:25px 10px;
 }
+  
+/* PREMIUM MUSIC PLAYER */
+
+.premium-player{
+  background:linear-gradient(160deg,#493064,#21152f 55%,#130d1c);
+  padding:22px 18px;
+  border-radius:24px;
+  margin-top:15px;
+  box-shadow:0 12px 35px #0005;
+}
+
+.player-label{
+  color:#c49aff;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:3px;
+  text-align:center;
+  margin-bottom:18px;
+}
+
+#playerCover{
+  width:100%;
+  max-width:290px;
+  aspect-ratio:1;
+  height:auto;
+  object-fit:cover;
+  border-radius:18px;
+  display:block;
+  margin:0 auto 22px;
+  box-shadow:0 12px 30px #0007;
+}
+
+.player-song-info{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  text-align:left;
+}
+
+.player-song-info h2{
+  margin:5px 0;
+  font-size:21px;
+}
+
+.player-song-info p{
+  margin:5px 0 12px;
+}
+
+.heart-btn{
+  background:transparent;
+  color:#d5b5ff;
+  font-size:30px;
+  padding:8px;
+}
+
+#progress{
+  accent-color:#c49aff;
+  cursor:pointer;
+}
+
+.player-extra-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+  margin-top:20px;
+}
+
+.player-extra-controls button{
+  min-width:38px;
+  padding:10px 7px;
+  font-size:17px;
+}
+
+.player-extra-controls .big-play{
+  width:58px;
+  height:58px;
+  min-width:58px;
+  border-radius:50%;
+  background:#c49aff;
+  color:#190e25;
+  font-size:24px;
+}
+
+.recommendations{
+  margin-top:25px;
+}
+
+.recommendations h3{
+  font-size:20px;
+}
+
+.recommendations p{
+  font-size:13px;
+}
+
 </style>
 </head>
 
@@ -381,26 +478,48 @@ input::placeholder,textarea::placeholder{color:#887d96}
 </section>
 
 <!-- FULL PLAYER -->
+
 <section id="player" class="page">
   <button class="secondary" onclick="go('home')">← Back</button>
-  <div id="playerBox">
+
+  <div id="playerBox" class="premium-player">
+    <div class="player-label">NOW PLAYING</div>
+
     <img id="playerCover" src="" alt="Album cover">
-    <h2 id="playerTitle">No song selected</h2>
-    <p id="playerArtist">Choose a song to play</p>
+
+    <div class="player-song-info">
+      <div>
+        <h2 id="playerTitle">No song selected</h2>
+        <p id="playerArtist">Choose a song to play</p>
+      </div>
+      <button class="heart-btn" id="favoriteButton" onclick="toggleFavorite()">♡</button>
+    </div>
 
     <input id="progress" type="range" min="0" max="100" value="0">
+
     <div class="timeRow">
       <span id="currentTime">0:00</span>
       <span id="duration">0:00</span>
     </div>
 
-    <div class="playerButtons">
+    <div class="player-extra-controls">
+      <button class="secondary" id="shuffleButton" onclick="toggleShuffle()">🔀</button>
       <button class="secondary" onclick="previousTrack()">⏮</button>
-      <button onclick="togglePlay()" id="mainPlayButton">▶</button>
+      <button id="mainPlayButton" class="big-play" onclick="togglePlay()">▶</button>
       <button class="secondary" onclick="nextTrack()">⏭</button>
+      <button class="secondary" id="repeatButton" onclick="toggleRepeat()">🔁</button>
+    </div>
+  </div>
+
+  <div class="recommendations">
+    <h3>♫ Recommended for you</h3>
+    <p>Discover more music you may like.</p>
+    <div id="recommendationList">
+      <div class="empty">Recommendations will appear here.</div>
     </div>
   </div>
 </section>
+
 
 <!-- MINI PLAYER -->
 <div id="miniPlayer">
@@ -435,7 +554,7 @@ input::placeholder,textarea::placeholder{color:#887d96}
 </nav>
 
 <script>
-  
+
 const JAMENDO_CLIENT_ID = "eaec79e8";
 const STORAGE_KEY = "musico20_playlists";
 const RECENT_KEY = "musico20_recent";
@@ -447,6 +566,54 @@ let currentTrackList = [];
 let currentTrackIndex = -1;
 let currentTrack = null;
 let playedCount = 0;
+let shuffleEnabled = false;
+let repeatEnabled = false;
+  
+const FAVORITES_KEY = "musico20_favorites";
+
+let favorites = [];
+
+try {
+  favorites = JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
+} catch(e) {
+  favorites = [];
+}
+
+function saveFavorites(){
+  localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites));
+}
+
+function toggleFavorite(){
+  if(!currentTrack){
+    toast("Choose a song first.");
+    return;
+  }
+
+  const id = String(currentTrack.id);
+  const exists = favorites.some(song=>String(song.id)===id);
+
+  if(exists){
+    favorites = favorites.filter(song=>String(song.id)!==id);
+    toast("Removed from favorites.");
+  }else{
+    favorites.unshift(trackForStorage(currentTrack));
+    toast("Added to favorites!");
+  }
+
+  saveFavorites();
+  updateFavoriteButton();
+}
+
+function updateFavoriteButton(){
+  const button=document.getElementById("favoriteButton");
+
+  if(!button) return;
+
+  const isFavorite=currentTrack &&
+    favorites.some(song=>String(song.id)===String(currentTrack.id));
+
+  button.textContent=isFavorite?"♥":"♡";
+}
 
 const audio = document.getElementById("audioPlayer");
 
@@ -650,6 +817,7 @@ function makeTrackCard(track,index){
       <img class="cover" src="${coverFor(track)}">
       <div class="track-info">
         <strong>${safeText(track.name)}</strong>
+        <small>${safeText(track.name)}</strong>
         <small>${safeText(track.artist_name)}</small>
       </div>
       <button onclick="playSearchTrack(${index})">▶</button>
@@ -735,7 +903,19 @@ function updatePlayButtons(){
   document.getElementById("mainPlayButton").textContent=playing?"Ⅱ":"▶";
   document.getElementById("miniPlayButton").textContent=playing?"Ⅱ":"▶";
 }
+function toggleShuffle(){
+  shuffleEnabled = !shuffleEnabled;
+  const button = document.getElementById("shuffleButton");
+  button.style.color = shuffleEnabled ? "#c49aff" : "white";
+  toast(shuffleEnabled ? "Shuffle ON" : "Shuffle OFF");
+}
 
+function toggleRepeat(){
+  repeatEnabled = !repeatEnabled;
+  const button = document.getElementById("repeatButton");
+  button.style.color = repeatEnabled ? "#c49aff" : "white";
+  toast(repeatEnabled ? "Repeat ON" : "Repeat OFF");
+}
 function updateTrackUI(track){
   document.getElementById("playerTitle").textContent=track.name || "Unknown song";
   document.getElementById("playerArtist").textContent=track.artist_name || "Unknown artist";
@@ -744,6 +924,7 @@ function updateTrackUI(track){
   document.getElementById("miniTitle").textContent=track.name || "Unknown song";
   document.getElementById("miniArtist").textContent=track.artist_name || "Unknown artist";
   document.getElementById("miniPlayer").style.display="flex";
+  updateFavoriteButton();
 }
 
 function addToRecentlyPlayed(track){
@@ -827,7 +1008,7 @@ function togglePlay(){
   if(!audio.src){
     toast("Choose a song first.");
     return;
-  }
+    }
 
   if(audio.paused){
     audio.play().catch(()=>toast("Playback could not start. Tap play again."));
@@ -839,9 +1020,20 @@ function togglePlay(){
 
 function nextTrack(){
   if(!currentTrackList.length) return;
-  currentTrackIndex=(currentTrackIndex+1)%currentTrackList.length;
+
+  if(shuffleEnabled && currentTrackList.length > 1){
+    let newIndex;
+    do{
+      newIndex=Math.floor(Math.random()*currentTrackList.length);
+    }while(newIndex===currentTrackIndex);
+
+    currentTrackIndex=newIndex;
+  }else{
+    currentTrackIndex=(currentTrackIndex+1)%currentTrackList.length;
+  }
+
   playTrack(currentTrackList[currentTrackIndex]);
-}
+  }
 
 function previousTrack(){
   if(!currentTrackList.length) return;
@@ -851,7 +1043,14 @@ function previousTrack(){
 
 audio.addEventListener("play",updatePlayButtons);
 audio.addEventListener("pause",updatePlayButtons);
-audio.addEventListener("ended",nextTrack);
+audio.addEventListener("ended",()=>{
+  if(repeatEnabled){
+    audio.currentTime=0;
+    audio.play().catch(()=>updatePlayButtons());
+  }else{
+    nextTrack();
+  }
+});
 
 audio.addEventListener("timeupdate",()=>{
   if(!Number.isFinite(audio.duration)) return;
@@ -866,7 +1065,7 @@ document.getElementById("progress").addEventListener("input",event=>{
     audio.currentTime=(Number(event.target.value)/100)*audio.duration;
   }
 });
-  
+
 function loadAccount(){
   try{
     return JSON.parse(localStorage.getItem(ACCOUNT_KEY));
