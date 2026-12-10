@@ -1,0 +1,24 @@
+{
+  "name": "MUSICO 2.0",
+  "short_name": "MUSICO",
+  "description": "Your music. Your world.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100b18",
+  "theme_color": "#100b18",
+  "icons": [
+    {
+      "src": "musico-simple-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "musico-simple-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
