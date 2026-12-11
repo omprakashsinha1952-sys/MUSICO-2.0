@@ -817,9 +817,8 @@ function makeTrackCard(track,index){
       <img class="cover" src="${coverFor(track)}">
       <div class="track-info">
         <strong>${safeText(track.name)}</strong>
-        <small>${safeText(track.name)}</strong>
         <small>${safeText(track.artist_name)}</small>
-      </div>
+        </div>
       <button onclick="playSearchTrack(${index})">▶</button>
       <button class="secondary" onclick="addSearchTrack(${index})">＋</button>
     </div>
@@ -883,7 +882,45 @@ function playSearchTrack(index){
 function addSearchTrack(index){
   if(searchTracks[index]) addToPlaylist(searchTracks[index]);
 }
+let recommendationTracks = [];
 
+function renderRecommendations(){
+  const list=document.getElementById("recommendationList");
+
+  if(!searchTracks.length){
+    list.innerHTML='<div class="empty">Search music to discover recommendations.</div>';
+    return;
+  }
+
+  recommendationTracks=searchTracks
+    .filter(song=>!currentTrack || String(song.id)!==String(currentTrack.id))
+    .slice(0,8);
+
+  if(!recommendationTracks.length){
+    list.innerHTML='<div class="empty">No recommendations available.</div>';
+    return;
+  }
+
+  list.innerHTML=recommendationTracks.map((song,index)=>`
+    <div class="track">
+      <img class="cover" src="${coverFor(song)}">
+      <div class="track-info">
+        <strong>${safeText(song.name)}</strong>
+        <small>${safeText(song.artist_name)}</small>
+      </div>
+      <button onclick="playRecommended(${index})">▶</button>
+    </div>
+  `).join("");
+}
+
+function playRecommended(index){
+  const song=recommendationTracks[index];
+  if(!song) return;
+
+  currentTrackList=recommendationTracks;
+  currentTrackIndex=index;
+  playTrack(song);
+  }
 function playPlaylistSong(index){
   if(!currentPlaylist) return;
   currentTrackList=currentPlaylist.songs;
@@ -924,6 +961,7 @@ function updateTrackUI(track){
   document.getElementById("miniTitle").textContent=track.name || "Unknown song";
   document.getElementById("miniArtist").textContent=track.artist_name || "Unknown artist";
   document.getElementById("miniPlayer").style.display="flex";
+  renderRecommendations();
   updateFavoriteButton();
 }
 
@@ -991,7 +1029,6 @@ function playTrack(track){
   addToRecentlyPlayed(track);
   playedCount++;
   updateAccountStats();
-
   go("player");
 
   const playPromise=audio.play();
@@ -1008,7 +1045,7 @@ function togglePlay(){
   if(!audio.src){
     toast("Choose a song first.");
     return;
-    }
+  }
 
   if(audio.paused){
     audio.play().catch(()=>toast("Playback could not start. Tap play again."));
