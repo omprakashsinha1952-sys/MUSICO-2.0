@@ -356,20 +356,35 @@ input::placeholder,textarea::placeholder{color:#887d96}
   <div id="homePlaylists" class="empty">Create your first playlist in Library.</div>
 </section>
 
+
 <!-- SEARCH -->
 <section id="search" class="page">
   <h2>Search Music</h2>
-  <p>Discover independent music from Jamendo.</p>
-  <input id="onlineSearch" type="search"
-    placeholder="Search Hindi, Bollywood songs...">
-  <button onclick="searchMusic()">Search</button>
-  <div id="onlineResults"></div>
+  <p>Discover music from around the world.</p>
+
+  <input
+    id="onlineSearch"
+    type="search"
+    placeholder="Search songs or artists..."
+    oninput="handleLiveSearch()"
+  >
+
+  <div id="onlineResults">
+    <div class="empty">Start typing to discover music.</div>
+  </div>
 </section>
+
 
 <!-- LIBRARY -->
 <section id="library" class="page">
   <h2>Your Library</h2>
-  <button onclick="createPlaylist()">＋ Create Playlist</button>
+
+<div class="panel" onclick="go('obsession')" style="cursor:pointer">
+  <h3>♥ Obsession Songs</h3>
+  <p>Your personal collection of favourite music.</p>
+</div>
+
+<button onclick="createPlaylist()">＋ Create Playlist</button>
   <div id="playlistList"></div>
 
   <div id="playlistView" class="hidden">
@@ -385,7 +400,32 @@ input::placeholder,textarea::placeholder{color:#887d96}
   <h3>Recently Played</h3>
   <div id="recentList" class="empty">No recently played songs yet.</div>
 </section>
+<!-- OBSESSION SONGS -->
+<section id="obsession" class="page">
+  <button class="secondary" onclick="go('library')">← Back to Library</button>
 
+  <h2>♥ Obsession Songs</h2>
+  <p>Your personal collection of favourite music.</p>
+
+  <div id="obsessionList" class="empty">
+    No songs added yet. Tap ♡ on a song to add it here.
+  </div>
+</section>
+  <!-- LYRICS PAGE -->
+<section id="lyrics" class="page">
+  <button class="secondary" onclick="go('player')">← Back to Player</button>
+
+  <h2>♫ Song Lyrics</h2>
+
+  <div class="panel" id="lyricsContent">
+  <h3 id="lyricsTitle">No song selected</h3>
+  <p id="lyricsArtist">Unknown artist</p>
+
+  <div id="lyricsText">
+    Lyrics will appear here when available.
+  </div>
+  </div>
+</section>
 <!-- ABOUT -->
 <section id="about" class="page">
   <h2>About MUSICO 2.0</h2>
@@ -494,7 +534,7 @@ input::placeholder,textarea::placeholder{color:#887d96}
       </div>
       <button class="heart-btn" id="favoriteButton" onclick="toggleFavorite()">♡</button>
     </div>
-
+    <button class="secondary" onclick="go('lyrics')">♫ Lyrics</button>
     <input id="progress" type="range" min="0" max="100" value="0">
 
     <div class="timeRow">
@@ -601,7 +641,8 @@ function toggleFavorite(){
   }
 
   saveFavorites();
-  updateFavoriteButton();
+renderObsessionSongs();
+updateFavoriteButton();
 }
 
 function updateFavoriteButton(){
@@ -615,6 +656,42 @@ function updateFavoriteButton(){
   button.textContent=isFavorite?"♥":"♡";
 }
 
+function renderObsessionSongs(){
+  const list=document.getElementById("obsessionList");
+
+  if(!favorites.length){
+    list.innerHTML='<div class="empty">No songs added yet. Tap ♡ on a song to add it here.</div>';
+    return;
+  }
+
+  list.innerHTML=favorites.map((song,index)=>`
+    <div class="track">
+      <img class="cover" src="${coverFor(song)}">
+      <div class="track-info">
+        <strong>${safeText(song.name)}</strong>
+        <small>${safeText(song.artist_name)}</small>
+      </div>
+      <button onclick="playObsessionSong(${index})">▶</button>
+      <button class="secondary" onclick="removeObsessionSong(${index})">✕</button>
+    </div>
+  `).join("");
+}
+
+function playObsessionSong(index){
+  const song=favorites[index];
+  if(!song) return;
+
+  currentTrackList=favorites;
+  currentTrackIndex=index;
+  playTrack(song);
+}
+
+function removeObsessionSong(index){
+  favorites.splice(index,1);
+  saveFavorites();
+  renderObsessionSongs();
+  updateFavoriteButton();
+  }
 const audio = document.getElementById("audioPlayer");
 
 function go(page){
@@ -627,6 +704,7 @@ function go(page){
   });
 
   if(page==="library") renderLibrary();
+  if(page==="obsession") renderObsessionSongs();
   if(page==="home") renderHome();
   if(page==="account") renderAccount();
 }
@@ -738,7 +816,7 @@ function renderPlaylistSongs(){
   if(!currentPlaylist.songs.length){
     box.innerHTML='<div class="empty">This playlist is empty. Search music and add songs.</div>';
     return;
-  }
+      }
 
   box.innerHTML=currentPlaylist.songs.map((song,index)=>`
     <div class="track">
@@ -818,14 +896,13 @@ function makeTrackCard(track,index){
       <div class="track-info">
         <strong>${safeText(track.name)}</strong>
         <small>${safeText(track.artist_name)}</small>
-        </div>
+      </div>
       <button onclick="playSearchTrack(${index})">▶</button>
       <button class="secondary" onclick="addSearchTrack(${index})">＋</button>
     </div>
   `;
 }
-
-function renderTracks(tracks,elementId){
+  function renderTracks(tracks,elementId){
   const box=document.getElementById(elementId);
   if(!tracks.length){
     box.innerHTML='<div class="empty">No songs found.</div>';
@@ -833,7 +910,28 @@ function renderTracks(tracks,elementId){
   }
   box.innerHTML=tracks.map((track,index)=>makeTrackCard(track,index)).join("");
 }
+let liveSearchTimer;
 
+function handleLiveSearch(){
+  clearTimeout(liveSearchTimer);
+
+  const query = document.getElementById("onlineSearch").value.trim();
+  const results = document.getElementById("onlineResults");
+
+  if(!query){
+    searchTracks = [];
+    results.innerHTML =
+      '<div class="empty">Start typing to discover music.</div>';
+    return;
+  }
+
+  results.innerHTML =
+    '<div class="empty">Searching music...</div>';
+
+  liveSearchTimer = setTimeout(()=>{
+    searchMusic();
+  },500);
+}
 let searchTracks=[];
 
 async function searchMusic(){
@@ -940,7 +1038,7 @@ function updatePlayButtons(){
   document.getElementById("mainPlayButton").textContent=playing?"Ⅱ":"▶";
   document.getElementById("miniPlayButton").textContent=playing?"Ⅱ":"▶";
 }
-function toggleShuffle(){
+  function toggleShuffle(){
   shuffleEnabled = !shuffleEnabled;
   const button = document.getElementById("shuffleButton");
   button.style.color = shuffleEnabled ? "#c49aff" : "white";
@@ -953,6 +1051,16 @@ function toggleRepeat(){
   button.style.color = repeatEnabled ? "#c49aff" : "white";
   toast(repeatEnabled ? "Repeat ON" : "Repeat OFF");
 }
+  function updateLyricsUI(track){
+  document.getElementById("lyricsTitle").textContent =
+    track.name || "Unknown song";
+
+  document.getElementById("lyricsArtist").textContent =
+    track.artist_name || "Unknown artist";
+
+  document.getElementById("lyricsText").textContent =
+    "Lyrics are not available yet.";
+  }
 function updateTrackUI(track){
   document.getElementById("playerTitle").textContent=track.name || "Unknown song";
   document.getElementById("playerArtist").textContent=track.artist_name || "Unknown artist";
@@ -962,6 +1070,7 @@ function updateTrackUI(track){
   document.getElementById("miniArtist").textContent=track.artist_name || "Unknown artist";
   document.getElementById("miniPlayer").style.display="flex";
   renderRecommendations();
+  updateLyricsUI(track);
   updateFavoriteButton();
 }
 
@@ -1029,6 +1138,7 @@ function playTrack(track){
   addToRecentlyPlayed(track);
   playedCount++;
   updateAccountStats();
+
   go("player");
 
   const playPromise=audio.play();
