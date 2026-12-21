@@ -695,6 +695,12 @@ input::placeholder,textarea::placeholder{color:#887d96}
   >
     Log In
   </button>
+  <button
+  type="button"
+  onclick="signInWithGoogle()"
+  style="width:100%;margin-top:10px">
+  Continue with Google
+  </button>
 
   <p id="onlineAccountStatus"></p>
 </div>
@@ -2095,10 +2101,12 @@ loadRadioStations();
     "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
   import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword
-  } from
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup
+} from
     "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
   import { getFirestore } from
@@ -2172,7 +2180,27 @@ loadRadioStations();
       status.textContent = error.message;
     }
   };
+window.signInWithGoogle = async function(){
 
+  const status = document.getElementById("onlineAccountStatus");
+
+  status.textContent = "Connecting to Google...";
+
+  try {
+    const provider = new GoogleAuthProvider();
+
+    const result = await signInWithPopup(
+      window.firebaseAuth,
+      provider
+    );
+
+    status.textContent =
+      "Welcome " + result.user.displayName + "!";
+
+  } catch(error) {
+    status.textContent = error.code + ": " + error.message;
+  }
+};
   console.log("MUSICO Firebase connected!");
 </script>
 </body>
