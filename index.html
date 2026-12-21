@@ -23,8 +23,117 @@
   --accent:#8b45e8;
   --glow:#a66aff55;
 }
-  
+  body.light-theme{
+  --bg:#f5f2fa;
+  --panel:#ffffff;
+  --panel2:#eee7f7;
+  --purple:#7838c9;
+  --light:#6530a8;
+  --text:#21172b;
+  --muted:#756b80;
+  --accent:#8744d5;
+  --glow:#a66aff22;
+  }
+/* SPECIAL THEME */
+body.special-theme{
+  --bg:#071c2c;
+  --panel:#10344a;
+  --panel2:#174b63;
+  --purple:#00c6d7;
+  --light:#70eaff;
+  --text:#e8fbff;
+  --muted:#a5cbd5;
+  --accent:#087eaa;
+  --glow:#00d9ff44;
+}
 
+body.special-theme h1,
+body.special-theme h2,
+body.special-theme h3{
+  color:#ffd45c;
+}
+
+/* EVENT THEME - CHRISTMAS */
+body.event-theme{
+  --bg:#10251c;
+  --panel:#193d2b;
+  --panel2:#24543a;
+  --purple:#e34b4b;
+  --light:#ffb7a8;
+  --text:#fff8e8;
+  --muted:#c5d8c9;
+  --accent:#c52f3c;
+  --glow:#e34b4b44;
+}
+body.event-theme h1,
+body.event-theme h2,
+body.event-theme h3{
+  color:#ffd76a;
+}
+.event-preview{
+  background:linear-gradient(
+    135deg,
+    #193d2b,
+    #e34b4b,
+    #ffd76a
+  );
+}
+  /* DIWALI THEME PREVIEW */
+.diwali-preview{
+  background:linear-gradient(
+    135deg,
+    #281344,
+    #ff8c00,
+    #ffd45c
+  );
+}
+  /* EVENT THEME - DIWALI */
+body.diwali-theme{
+  --bg:#160b2b;
+  --panel:#281344;
+  --panel2:#3b1b55;
+  --purple:#ff9d24;
+  --light:#ffd36a;
+  --text:#fff5df;
+  --muted:#c9b8d9;
+  --accent:#ff8c00;
+  --glow:#ffb52e66;
+}
+
+body.diwali-theme h1,
+body.diwali-theme h2,
+body.diwali-theme h3{
+  color:#ffd45c;
+}
+ /* LANGUAGE SELECTOR */
+
+.language-options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:12px 0;
+}
+
+.language-option{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px;
+  border:1px solid var(--glow);
+  border-radius:12px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:14px;
+  cursor:pointer;
+}
+
+.language-option:active{
+  background:var(--panel2);
+}
+
+.language-check{
+  font-size:17px;
+  } 
 body{
   margin:0;
   background:var(--bg);
@@ -359,31 +468,107 @@ input::placeholder,textarea::placeholder{color:#887d96}
 .recommendations p{
   font-size:13px;
 }
-
+#trendingMusic{
+  background:linear-gradient(135deg,#211630,#171020);
+  border:1px solid #a66aff35;
+  border-radius:18px;
+  padding:15px;
+  margin-top:10px;
+  box-shadow:0 5px 18px #0004;
+  }
 </style>
 </head>
 
 <body>
 
-<header>
+<header class="top-header">
   <div class="logo">♫ <span>MUSICO</span> 2.0</div>
-  <div style="color:var(--muted);font-size:12px">Your music. Your world.</div>
+
+  <div class="header-actions">
+    <button onclick="go('notifications')" title="Notifications">🔔</button>
+    <button onclick="go('history')" title="History">🕘</button>
+  </div>
 </header>
 
 <!-- HOME -->
 <section id="home" class="page active">
-  <div class="hero">
-    <p>WELCOME TO MUSICO 2.0</p>
-    <h2>Your music.<br>Your world.</h2>
-    <p>Discover music from around the world.</p>
-    <button onclick="go('search')">Explore Music</button>
+
+  <h3>♫ Your Playlists</h3>
+  <div id="homePlaylists" class="empty">
+    Create your first playlist in Library.
   </div>
 
-  <h3>Recently Played</h3>
-  <div id="homeRecent" class="empty">Your recently played songs will appear here.</div>
+  <h3>🔥 Trending Music</h3>
+  <div id="trendingMusic" class="empty">
+    Loading trending music...
+  </div>
 
-  <h3>Your Playlists</h3>
-  <div id="homePlaylists" class="empty">Create your first playlist in Library.</div>
+  <h3>📻 Live Radio</h3>
+  <div id="radioStations" class="empty">
+    Loading radio stations...
+  </div>
+
+</section>
+  <!-- PLAYBACK SETTINGS -->
+<section id="playbackSettings" class="page">
+  <button class="secondary" onclick="go('settings')">
+    ← Back
+  </button>
+
+  <h2>🎧 Playback Settings</h2>
+
+  <div class="panel">
+  <h3>▶️ Autoplay</h3>
+  <p>Automatically start selected and next songs.</p>
+
+  <button
+    class="secondary"
+    id="autoplayToggle"
+    onclick="toggleAutoplay()">
+    Autoplay: ON
+  </button>
+  </div>
+
+  <div class="panel">
+    <h3>🔀 Shuffle & Repeat</h3>
+    <p>Playback controls</p>
+  </div>
+
+  <div class="panel">
+    <h3>🔊 Audio</h3>
+    <p>Sound preferences</p>
+  </div>
+</section>
+  <!-- PRIVACY SETTINGS -->
+<section id="privacySettings" class="page">
+
+  <button class="secondary" onclick="go('settings')">
+    ← Back
+  </button>
+
+  <h2>🔒 Privacy</h2>
+
+  <div class="panel">
+    <h3>🎧 Listening History</h3>
+    <p>Manage your recently played songs.</p>
+    <button class="secondary" onclick="clearRecent()">
+      Clear Listening History
+    </button>
+  </div>
+
+  <div class="panel">
+    <h3>🔍 Search History</h3>
+    <p>Manage your recent searches.</p>
+    <button class="secondary" onclick="clearSearchHistory()">
+      Clear Search History
+    </button>
+  </div>
+
+  <div class="panel">
+    <h3>🛡️ Privacy Information</h3>
+    <p>Your MUSICO data is currently stored locally on this device.</p>
+  </div>
+
 </section>
 
 
@@ -395,7 +580,7 @@ input::placeholder,textarea::placeholder{color:#887d96}
   <input
     id="onlineSearch"
     type="search"
-    placeholder="Search songs or artists..."
+    placeholder="Search any song, artist or album..."
     oninput="handleLiveSearch()"
   >
 
@@ -456,20 +641,64 @@ input::placeholder,textarea::placeholder{color:#887d96}
   </div>
   </div>
 </section>
-<!-- ABOUT -->
-<section id="about" class="page">
-  <h2>About MUSICO 2.0</h2>
+  <!-- NOTIFICATIONS -->
+<section id="notifications" class="page">
+  <h2>🔔 Notifications</h2>
+
   <div class="panel">
-    <h3>♫ MUSICO 2.0</h3>
-    <p>Your music. Your world.</p>
+    <h3>♫ Welcome to MUSICO</h3>
     <p>A music discovery project made for music lovers.</p>
-    <p>Version 2.0</p>
+    <small>App Information · Version 2.0</small>
+  </div>
+
+  <div class="panel">
+    <h3>🎵 What's New</h3>
+    <p>Discover music, explore playlists and enjoy Live Radio.</p>
+  </div>
+
+  <div class="empty">
+    You're all caught up!
   </div>
 </section>
 
 <!-- ACCOUNT -->
 <section id="account" class="page">
   <h2>Local Account</h2>
+  
+<!-- ONLINE ACCOUNT -->
+<div class="panel" id="onlineAccountPanel">
+  <h3>🌐 Online Account</h3>
+  <p>Sign up or log in to your MUSICO account.</p>
+
+  <input
+    id="onlineEmail"
+    type="email"
+    placeholder="Email address"
+    autocomplete="email"
+  >
+
+  <input
+    id="onlinePassword"
+    type="password"
+    placeholder="Password"
+    autocomplete="current-password"
+  >
+
+  <button onclick="signUpWithFirebase()" style="width:100%">
+    Create Online Account
+  </button>
+
+  <button
+    class="secondary"
+    onclick="loginWithFirebase()"
+    style="width:100%;margin-top:8px"
+  >
+    Log In
+  </button>
+
+  <p id="onlineAccountStatus"></p>
+</div>
+
 
   <div id="accountSetup" class="panel">
     <div class="profileTop">
@@ -603,6 +832,7 @@ input::placeholder,textarea::placeholder{color:#887d96}
 
 <!-- AUDIO -->
 <audio id="audioPlayer" preload="none"></audio>
+  <audio id="radioPlayer" preload="none"></audio>
 
 <!-- BOTTOM NAVIGATION -->
 <nav class="nav">
@@ -615,14 +845,141 @@ input::placeholder,textarea::placeholder{color:#887d96}
   <button onclick="go('library')" data-page="library">
     <span>▤</span>Library
   </button>
-  <button onclick="go('about')" data-page="about">
-    <span>ⓘ</span>About
+  <button onclick="go('settings')" data-page="settings">
+    <span>⚙</span>Settings
   </button>
   <button onclick="go('account')" data-page="account">
     <span>♙</span>Account
   </button>
 </nav>
+<!-- SETTINGS -->
+<section id="settings" class="page">
+  <h2>⚙ Settings</h2>
 
+  <div class="panel setting" onclick="go('account')">
+    <div>
+      <h3>♙ Account</h3>
+      <small>Username · Profile information</small>
+    </div>
+    <span>›</span>
+  </div>
+
+  <div class="panel setting" onclick="go('displaySettings')">
+    <div>
+      <h3>♫ Content & Display</h3>
+      <small>Theme · Language · Appearance</small>
+    </div>
+    <span>›</span>
+  </div>
+
+  <div class="panel setting" onclick="go('privacySettings')">
+  <div>
+    <h3>🔒 Privacy</h3>
+    <small>Listening history · Search history · Privacy controls</small>
+  </div>
+  <span>›</span>
+  </div>
+
+  <div class="panel setting" onclick="go('playbackSettings')">
+  <div>
+    <h3>🎧 Playback</h3>
+    <small>Autoplay · Playback controls · Audio settings</small>
+  </div>
+  <span>›</span>
+  </div>
+
+  <div class="panel">
+    <h3>🔔 Notifications</h3>
+    <p>Updates · New features</p>
+  </div>
+
+  <div class="panel">
+    <h3>▤ Storage & Data</h3>
+    <p>Storage usage · Data saver</p>
+  </div>
+
+  <div class="panel">
+    <h3>ⓘ About MUSICO</h3>
+    <p>App version · Help · Contact</p>
+  </div>
+</section>
+
+<!-- CONTENT & DISPLAY -->
+<section id="displaySettings" class="page">
+  <button class="secondary" onclick="go('settings')">← Back</button>
+
+  <h2>Content & Display</h2>
+
+  <h3>🎨 Theme</h3>
+<div class="theme-options">
+
+  <button type="button" class="theme-option"
+    onclick="changeTheme('dark')" data-theme="dark">
+    <span class="theme-preview dark-preview"></span>
+    <span>Dark</span>
+    <span class="theme-check">✓</span>
+  </button>
+
+  <button type="button" class="theme-option"
+    onclick="changeTheme('light')" data-theme="light">
+    <span class="theme-preview light-preview"></span>
+    <span>Light</span>
+    <span class="theme-check">✓</span>
+  </button>
+
+  <button type="button" class="theme-option"
+    onclick="changeTheme('special')" data-theme="special">
+    <span class="theme-preview special-preview"></span>
+    <span>Special</span>
+    <span class="theme-check">✓</span>
+  </button>
+
+  <button type="button" class="theme-option"
+    onclick="changeTheme('event')" data-theme="event">
+    <span class="theme-preview event-preview"></span>
+    <span>Event</span>
+    <span class="theme-check">✓</span>
+  </button>
+  <button type="button" class="theme-option"
+  onclick="changeTheme('diwali')" data-theme="diwali">
+  <span class="theme-preview diwali-preview"></span>
+  <span>Diwali 🪔</span>
+  <span class="theme-check">⭕</span>
+  </button>
+  
+
+  <h3>🌐 Language</h3>
+
+<div class="setting">
+  <div>
+    App Language
+    <small>Choose language</small>
+  </div>
+</div>
+
+<div class="language-options">
+
+  <button type="button" class="language-option" data-language="en" onclick="changeLanguage('en')">English <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="hi" onclick="changeLanguage('hi')">हिन्दी <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="bn" onclick="changeLanguage('bn')">বাংলা <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="te" onclick="changeLanguage('te')">తెలుగు <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="mr" onclick="changeLanguage('mr')">मराठी <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="ta" onclick="changeLanguage('ta')">தமிழ் <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="ur" onclick="changeLanguage('ur')">اردو <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="gu" onclick="changeLanguage('gu')">ગુજરાતી <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="kn" onclick="changeLanguage('kn')">ಕನ್ನಡ <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="or" onclick="changeLanguage('or')">ଓଡ଼ିଆ <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="ml" onclick="changeLanguage('ml')">മലയാളം <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="pa" onclick="changeLanguage('pa')">ਪੰਜਾਬੀ <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="as" onclick="changeLanguage('as')">অসমীয়া <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="mai" onclick="changeLanguage('mai')">मैथिली <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="sa" onclick="changeLanguage('sa')">संस्कृत <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="ks" onclick="changeLanguage('ks')">कॉशुर <span class="language-check">⭕</span></button>
+
+</div>
+</section>
+
+  
 <script>
 
 const JAMENDO_CLIENT_ID = "eaec79e8";
@@ -637,7 +994,35 @@ let currentTrackIndex = -1;
 let currentTrack = null;
 let playedCount = 0;
 let shuffleEnabled = false;
-let repeatEnabled = false;
+let repeatEnabled = false
+let autoplayEnabled = true;
+  function savePlaybackSettings(){
+  localStorage.setItem(
+    "musico20_autoplay",
+    autoplayEnabled ? "on" : "off"
+  );
+}
+function toggleAutoplay(){
+  autoplayEnabled = !autoplayEnabled;
+
+  savePlaybackSettings();
+  updatePlaybackSettingsUI();
+}
+
+function updatePlaybackSettingsUI(){
+  const button = document.getElementById("autoplayToggle");
+
+  if(button){
+    button.textContent =
+      autoplayEnabled ? "Autoplay: ON" : "Autoplay: OFF";
+  }
+}
+function loadPlaybackSettings(){
+  autoplayEnabled =
+    localStorage.getItem("musico20_autoplay") !== "off";
+
+  updatePlaybackSettingsUI();
+}
   
 const FAVORITES_KEY = "musico20_favorites";
 
@@ -652,7 +1037,107 @@ try {
 function saveFavorites(){
   localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites));
 }
+  let currentLanguage =
+  localStorage.getItem("musico20_language") || "en";
 
+function updateLanguageOptions(){
+  document.querySelectorAll(".language-option").forEach(button=>{
+    const selected = button.dataset.language === currentLanguage;
+    const indicator = button.querySelector(".language-check");
+
+    if(indicator){
+      indicator.textContent = selected ? "🔘" : "⭕";
+    }
+  });
+}
+
+function changeLanguage(language){
+  currentLanguage = language;
+
+  localStorage.setItem("musico20_language",language);
+
+ }
+  function changeTheme(theme){
+  document.body.classList.remove(
+    "light-theme",
+"special-theme",
+"event-theme",
+"diwali-theme"
+  );
+
+  
+  if(theme==="light"){
+  document.body.classList.add("light-theme");
+}
+else if(theme==="special"){
+  document.body.classList.add("special-theme");
+}
+else if(theme==="event"){
+  document.body.classList.add("event-theme");
+}
+else if(theme==="diwali"){
+  document.body.classList.add("diwali-theme");
+  }
+
+    
+
+  localStorage.setItem("musico20_theme",theme);
+    document.querySelectorAll(".theme-option").forEach(button=>{
+  const selected = button.dataset.theme === theme;
+  const indicator = button.querySelector(".theme-check");
+
+  if(indicator){
+    indicator.textContent = selected ? "🔘" : "⭕";
+  }
+});
+
+  const names={
+    dark:"Dark",
+    light:"Light",
+    special:"Special",
+    event:"Event"
+  };
+
+}
+
+function loadTheme(){
+  const theme=localStorage.getItem("musico20_theme") || "dark";
+
+  document.body.classList.remove(
+    "light-theme",
+    "special-theme",
+    "event-theme",
+    "diwali-theme"
+  );
+
+  if(theme==="light"){
+    document.body.classList.add("light-theme");
+  }
+  else if(theme==="special"){
+    document.body.classList.add("special-theme");
+  }
+  else if(theme==="event"){
+    document.body.classList.add("event-theme");
+  }
+  else if(theme==="diwali"){
+    document.body.classList.add("diwali-theme");
+  }
+
+  document.querySelectorAll(".theme-option").forEach(button=>{
+    const selected = button.dataset.theme === theme;
+    const indicator = button.querySelector(".theme-check");
+
+    if(indicator){
+      indicator.textContent = selected ? "🔘" : "⭕";
+    }
+  });
+
+}
+
+function backToSettings(){
+  document.getElementById("displaySettings").classList.add("hidden");
+  document.getElementById("settings").classList.remove("hidden");
+  }
 function toggleFavorite(){
   if(!currentTrack){
     toast("Choose a song first.");
@@ -723,6 +1208,7 @@ function removeObsessionSong(index){
   updateFavoriteButton();
   }
 const audio = document.getElementById("audioPlayer");
+  const radioAudio = document.getElementById("radioPlayer");
 
 function go(page){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -735,12 +1221,45 @@ function go(page){
 
   if(page==="library") renderLibrary();
   if(page==="obsession") renderObsessionSongs();
-  if(page==="home") renderHome();
+  if(page==="home"){
+  renderHome();
+  loadTrendingMusic();
+  }
   if(page==="account") renderAccount();
 }
 
 function toast(message){
-  alert(message);
+  let box = document.getElementById("musicoToast");
+
+  if(!box){
+    box = document.createElement("div");
+    box.id = "musicoToast";
+
+    box.style.cssText = `
+      position:fixed;
+      bottom:110px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#281d38;
+      color:white;
+      padding:12px 20px;
+      border-radius:12px;
+      z-index:99999;
+      box-shadow:0 4px 15px #0005;
+      font-size:14px;
+    `;
+
+    document.body.appendChild(box);
+  }
+
+  box.textContent = message;
+  box.style.display = "block";
+
+  clearTimeout(box.timer);
+
+  box.timer = setTimeout(()=>{
+    box.style.display = "none";
+  },2500);
 }
 
 function loadData(){
@@ -974,6 +1493,27 @@ async function searchMusic(){
   }
 
   results.innerHTML='<div class="empty">Searching music...</div>';
+  let history = [];
+
+try{
+  history = JSON.parse(
+    localStorage.getItem("musico20_search_history")
+  ) || [];
+}catch(e){
+  history = [];
+}
+
+history = [
+  query,
+  ...history.filter(item =>
+    item.toLowerCase() !== query.toLowerCase()
+  )
+].slice(0,20);
+
+localStorage.setItem(
+  "musico20_search_history",
+  JSON.stringify(history)
+);
 
   try{
     const url="https://api.jamendo.com/v3.0/tracks/"+
@@ -999,7 +1539,75 @@ async function searchMusic(){
     results.innerHTML='<div class="empty">Music search failed. Check your internet connection and try again.</div>';
   }
 }
+let trendingTracks = [];
 
+async function loadTrendingMusic(){
+  const box = document.getElementById("trendingMusic");
+
+  try{
+    const url =
+      "https://api.jamendo.com/v3.0/charts/track/"+
+      "?client_id="+encodeURIComponent(JAMENDO_CLIENT_ID)+
+      "&format=json"+
+      "&limit=8"+
+      "&order=trending"+
+      "&audioformat=mp32";
+
+    const response = await fetch(url);
+    if(!response.ok) throw new Error("Failed");
+   const data = await response.json();
+const chartTracks = data.results || [];
+const ids = chartTracks.map(item=>item.id).filter(Boolean);
+
+const tracksUrl =
+  "https://api.jamendo.com/v3.0/tracks/"+
+  "?client_id="+encodeURIComponent(JAMENDO_CLIENT_ID)+
+  "&format=json"+
+  "&limit=8"+
+  "&audioformat=mp32"+
+  "&id="+ids.join("+");
+
+const tracksResponse = await fetch(tracksUrl);
+if(!tracksResponse.ok) throw new Error("Track details failed");
+
+const tracksData = await tracksResponse.json();
+const trackMap = new Map(
+  (tracksData.results || []).map(song=>[String(song.id),song])
+);
+
+trendingTracks = ids
+  .map(id=>trackMap.get(String(id)))
+  .filter(Boolean);
+
+    if(!trendingTracks.length){
+      box.innerHTML = "No trending tracks available.";
+      return;
+    }
+
+    box.innerHTML = trendingTracks.map((song,index)=>`
+      <div class="track">
+        <img class="cover" src="${coverFor(song)}">
+        <div class="track-info">
+          <strong>${safeText(song.name)}</strong>
+          <small>${safeText(song.artist_name)}</small>
+        </div>
+        <button onclick="playTrendingTrack(${index})">▶</button>
+      </div>
+    `).join("");
+
+  }catch(error){
+    box.innerHTML = "Trending music could not load. Try again later.";
+  }
+}
+
+function playTrendingTrack(index){
+  const song = trendingTracks[index];
+  if(!song) return;
+
+  currentTrackList = trendingTracks;
+  currentTrackIndex = index;
+  playTrack(song);
+  }
 function playSearchTrack(index){
   if(!searchTracks[index]) return;
   currentTrackList=searchTracks;
@@ -1049,6 +1657,7 @@ function playRecommended(index){
   currentTrackIndex=index;
   playTrack(song);
   }
+  
 function playPlaylistSong(index){
   if(!currentPlaylist) return;
   currentTrackList=currentPlaylist.songs;
@@ -1112,9 +1721,9 @@ function addToRecentlyPlayed(track){
   renderRecent();
   renderHome();
 }
-
 function renderRecent(){
   const items=loadRecent();
+
   const html=items.length
     ?items.map((song,index)=>`
       <div class="track">
@@ -1128,9 +1737,26 @@ function renderRecent(){
     `).join("")
     :'<div class="empty">No recently played songs yet.</div>';
 
-  document.getElementById("recentList").innerHTML=html;
-  document.getElementById("homeRecent").innerHTML=html;
-  document.getElementById("accountRecentList").innerHTML=html;
+  const recentList=document.getElementById("recentList");
+  const homeRecent=document.getElementById("homeRecent");
+  const accountRecent=document.getElementById("accountRecentList");
+
+  if(recentList) recentList.innerHTML=html;
+  if(homeRecent) homeRecent.innerHTML=html;
+  if(accountRecent) accountRecent.innerHTML=html;
+}
+  function clearRecent(){
+  localStorage.removeItem("musico20_recent");
+
+  renderRecent();
+  renderHome();
+
+  toast("Listening history cleared.");
+  }
+function clearSearchHistory(){
+  localStorage.removeItem("musico20_search_history");
+
+  toast("Search history cleared.");
 }
 
 function playRecent(index){
@@ -1169,16 +1795,20 @@ function playTrack(track){
   playedCount++;
   updateAccountStats();
 
-  go("player");
 
-  const playPromise=audio.play();
+  if(autoplayEnabled){
+  const playPromise = audio.play();
+
   if(playPromise && typeof playPromise.catch==="function"){
     playPromise.catch(()=>{
       updatePlayButtons();
       toast("Tap the play button to start playback.");
     });
   }
-  updatePlayButtons();
+}
+
+updatePlayButtons();
+
 }
 
 function togglePlay(){
@@ -1200,17 +1830,30 @@ function nextTrack(){
 
   if(shuffleEnabled && currentTrackList.length > 1){
     let newIndex;
+
     do{
-      newIndex=Math.floor(Math.random()*currentTrackList.length);
+      newIndex=Math.floor(
+        Math.random()*currentTrackList.length
+      );
     }while(newIndex===currentTrackIndex);
 
     currentTrackIndex=newIndex;
   }else{
-    currentTrackIndex=(currentTrackIndex+1)%currentTrackList.length;
+    currentTrackIndex=
+      (currentTrackIndex+1)%currentTrackList.length;
   }
 
-  playTrack(currentTrackList[currentTrackIndex]);
+  if(autoplayEnabled){
+    playTrack(currentTrackList[currentTrackIndex]);
+  }else{
+    currentTrack=currentTrackList[currentTrackIndex];
+    audio.pause();
+    audio.src=currentTrack.audio;
+    audio.load();
+    updateTrackUI(currentTrack);
+    updatePlayButtons();
   }
+}
 
 function previousTrack(){
   if(!currentTrackList.length) return;
@@ -1379,6 +2022,9 @@ function logoutLocalAccount(){
 }
 
 function initializeApp(){
+  loadTheme();
+  loadPlaybackSettings();
+  updateLanguageOptions();
   renderLibrary();
   renderHome();
   renderRecent();
@@ -1386,7 +2032,146 @@ function initializeApp(){
 }
 
 initializeApp();
-</script>
+  loadTrendingMusic();
+  let radioStations = [];
 
+async function loadRadioStations(){
+  const box = document.getElementById("radioStations");
+
+  try{
+    const url =
+      "https://de1.api.radio-browser.info/json/stations/search"+
+      "?countrycode=IN"+
+      "&hidebroken=true"+
+      "&is_https=true"+
+      "&order=votes"+
+      "&reverse=true"+
+      "&limit=10";
+
+    const response = await fetch(url);
+    if(!response.ok) throw new Error("Radio request failed");
+
+    radioStations = await response.json();
+
+    if(!radioStations.length){
+      box.textContent = "No radio stations available.";
+      return;
+    }
+
+    box.innerHTML = radioStations.map((station,index)=>`
+      <div class="track">
+        <div class="track-info">
+          <strong>${safeText(station.name)}</strong>
+          <small>${safeText(station.language || "Radio")}</small>
+        </div>
+        <button onclick="playRadioStation(${index})">▶</button>
+      </div>
+    `).join("");
+
+  }catch(error){
+    box.textContent = "Radio stations could not load. Try again later.";
+  }
+}
+
+  function playRadioStation(index){
+  const station = radioStations[index];
+
+  if(!station || !station.url_resolved) return;
+
+  audio.pause();
+
+  radioAudio.src = station.url_resolved;
+  radioAudio.load();
+
+  radioAudio.play().catch((error)=>{
+    toast(error.name + ": " + error.message);
+  });
+  loadRadioStations();
+</script>
+<script type="module">
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword
+  } from
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  import { getFirestore } from
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCpy1nDfVacBw6xC7O0Gpd7jSnCfMq5Hmg",
+    authDomain: "musico-b4410.firebaseapp.com",
+    projectId: "musico-b4410",
+    storageBucket: "musico-b4410.firebasestorage.app",
+    messagingSenderId: "84417170795",
+    appId: "1:84417170795:web:291ab670c6a8a6574ad02e"
+  };
+
+  const app = initializeApp(firebaseConfig);
+
+  window.firebaseAuth = getAuth(app);
+  window.firebaseDB = getFirestore(app);
+
+  window.signUpWithFirebase = async function(){
+    const email = document.getElementById("onlineEmail").value.trim();
+    const password = document.getElementById("onlinePassword").value;
+    const status = document.getElementById("onlineAccountStatus");
+
+    if(!email || !password){
+      status.textContent = "Enter your email and password.";
+      return;
+    }
+
+    if(password.length < 6){
+      status.textContent = "Password must be at least 6 characters.";
+      return;
+    }
+
+    status.textContent = "Creating account...";
+
+    try{
+      await createUserWithEmailAndPassword(
+        window.firebaseAuth,
+        email,
+        password
+      );
+
+      status.textContent = "Online account created successfully!";
+    }catch(error){
+      status.textContent = error.message;
+    }
+  };
+
+  window.loginWithFirebase = async function(){
+    const email = document.getElementById("onlineEmail").value.trim();
+    const password = document.getElementById("onlinePassword").value;
+    const status = document.getElementById("onlineAccountStatus");
+
+    if(!email || !password){
+      status.textContent = "Enter your email and password.";
+      return;
+    }
+
+    status.textContent = "Logging in...";
+
+    try{
+      await signInWithEmailAndPassword(
+        window.firebaseAuth,
+        email,
+        password
+      );
+
+      status.textContent = "Logged in successfully!";
+    }catch(error){
+      status.textContent = error.message;
+    }
+  };
+
+  console.log("MUSICO Firebase connected!");
+</script>
 </body>
 </html>
