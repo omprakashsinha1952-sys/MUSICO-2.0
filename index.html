@@ -2083,10 +2083,12 @@ async function loadRadioStations(){
   radioAudio.src = station.url_resolved;
   radioAudio.load();
 
-  radioAudio.play().catch((error)=>{
+    radioAudio.play().catch((error)=>{
     toast(error.name + ": " + error.message);
   });
-  loadRadioStations();
+}
+
+loadRadioStations();
 </script>
 <script type="module">
   import { initializeApp } from
