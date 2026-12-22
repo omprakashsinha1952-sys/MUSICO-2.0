@@ -709,122 +709,18 @@ input::placeholder,textarea::placeholder{color:#887d96}
 
 <!-- ACCOUNT -->
 <section id="account" class="page">
-  <h2>Local Account</h2>
-  
-<!-- ONLINE ACCOUNT -->
-<div class="panel" id="onlineAccountPanel">
-  <h3>🌐 Online Account</h3>
-  <p>Sign up or log in to your MUSICO account.</p>
+  <h2>My MUSICO Account</h2>
 
-  <input
-    id="onlineEmail"
-    type="email"
-    placeholder="Email address"
-    autocomplete="email"
-  >
+  <div class="panel">
+    <h3>♫ Account Details</h3>
+    <p id="firebaseUserInfo">Loading account...</p>
 
-  <input
-    id="onlinePassword"
-    type="password"
-    placeholder="Password"
-    autocomplete="current-password"
-  >
-
-  <button onclick="signUpWithFirebase()" style="width:100%">
-    Create Online Account
-  </button>
-
-  <button
-    class="secondary"
-    onclick="loginWithFirebase()"
-    style="width:100%;margin-top:8px"
-  >
-    Log In
-  </button>
-  <button
-  type="button"
-  onclick="signInWithGoogle()"
-  style="width:100%;margin-top:10px">
-  Continue with Google
-  </button>
-
-  <p id="onlineAccountStatus"></p>
-</div>
-
-
-  <div id="accountSetup" class="panel">
-    <div class="profileTop">
-      <div class="avatar">♫</div>
-      <h3>Create Your Local Profile</h3>
-      <p>Your profile is saved on this device.</p>
-    </div>
-    <input id="accountNameInput" placeholder="Choose a username">
-    <label>Profile Photo (optional)</label>
-    <input id="accountPhotoInput" type="file" accept="image/*">
-    <button onclick="createLocalAccount()" style="width:100%">
-      Create Account
+    <button
+      onclick="logoutFromFirebase()"
+      style="width:100%;margin-top:15px;"
+    >
+      Log Out
     </button>
-  </div>
-
-  <div id="accountDashboard" class="hidden">
-    <div class="panel profileTop">
-      <div class="avatar" id="accountAvatar">♫</div>
-      <h2 id="accountUsername">Username</h2>
-      <p>Local MUSICO Member</p>
-      <button class="secondary" onclick="editProfile()">Edit Profile</button>
-    </div>
-
-    <h3>Listening Stats</h3>
-    <div class="statGrid">
-      <div class="stat"><strong id="statPlayed">0</strong><small>Played</small></div>
-      <div class="stat"><strong id="statPlaylists">0</strong><small>Playlists</small></div>
-      <div class="stat"><strong id="statRecent">0</strong><small>Recent</small></div>
-    </div>
-
-    <h3>Your Updates</h3>
-    <div class="panel" id="accountUpdates">
-      <p>No updates yet.</p>
-    </div>
-
-    <h3>Account Menu</h3>
-    <div class="panel">
-      <div class="setting" onclick="openAccountSettings()">
-        <div>Settings & Privacy<small>Manage your local account</small></div>
-        <span>›</span>
-      </div>
-      <div class="setting" onclick="showAccountRecent()">
-        <div>Recently Played<small>Your listening history</small></div>
-        <span>›</span>
-      </div>
-      <div class="setting" onclick="logoutLocalAccount()">
-        <div>Log Out<small>Leave this local profile</small></div>
-        <span>›</span>
-      </div>
-    </div>
-  </div>
-
-  <div id="accountSettings" class="hidden">
-    <div class="panel">
-      <button class="secondary" onclick="backToAccount()">← Back</button>
-      <h2>Settings & Privacy</h2>
-
-      <div class="setting"><div>Account Settings<small>Profile details</small></div><span>›</span></div>
-      <div class="setting"><div>Content & Display<small>App appearance</small></div><span>›</span></div>
-      <div class="setting"><div>Privacy & Social<small>Local profile privacy</small></div><span>›</span></div>
-      <div class="setting"><div>Playback Settings<small>Music player</small></div><span>›</span></div>
-      <div class="setting"><div>Notifications<small>App notifications</small></div><span>›</span></div>
-      <div class="setting"><div>Apps & Devices<small>Device information</small></div><span>›</span></div>
-      <div class="setting"><div>Data-saving<small>Data usage</small></div><span>›</span></div>
-      <div class="setting"><div>Media Quality<small>Streaming quality</small></div><span>›</span></div>
-    </div>
-  </div>
-
-  <div id="accountRecent" class="hidden">
-    <div class="panel">
-      <button class="secondary" onclick="backToAccount()">← Back</button>
-      <h3>Recently Played</h3>
-      <div id="accountRecentList"></div>
-    </div>
   </div>
 </section>
 
@@ -2003,76 +1899,23 @@ function createLocalAccount(){
 }
 
 function renderAccount(){
-  const account=loadAccount();
+  const info = document.getElementById("firebaseUserInfo");
+  const user = window.firebaseAuth?.currentUser;
 
-  document.getElementById("accountSetup").classList.toggle("hidden",!!account);
-  document.getElementById("accountDashboard").classList.toggle("hidden",!account);
-  document.getElementById("accountSettings").classList.add("hidden");
-  document.getElementById("accountRecent").classList.add("hidden");
+  if(!info) return;
 
-  if(!account) return;
-
-  document.getElementById("accountUsername").textContent=account.username;
-
-  const avatar=document.getElementById("accountAvatar");
-  avatar.innerHTML=account.photo
-    ?`<img src="${account.photo}" alt="Profile photo">`
-    :safeText(account.username.charAt(0).toUpperCase());
-
-  updateAccountStats();
-}
-
-function updateAccountStats(){
-  const account=loadAccount();
-  if(!account) return;
-
-  document.getElementById("statPlayed").textContent=playedCount;
-  document.getElementById("statPlaylists").textContent=playlists.length;
-  document.getElementById("statRecent").textContent=loadRecent().length;
-
-  const updates=document.getElementById("accountUpdates");
-  updates.innerHTML=`
-    <p>Welcome, ${safeText(account.username)}!</p>
-    <p>Your MUSICO 2.0 local profile is active on this device.</p>
-  `;
-}
-
-function editProfile(){
-  const account=loadAccount();
-  if(!account) return;
-
-  const newName=prompt("Enter your new username:",account.username);
-  if(newName && newName.trim()){
-    account.username=newName.trim();
-    saveAccount(account);
-    renderAccount();
+  if(user){
+    info.textContent = user.displayName || user.email || "MUSICO Member";
+  }else{
+    info.textContent = "No account logged in.";
   }
 }
 
-function openAccountSettings(){
-  document.getElementById("accountDashboard").classList.add("hidden");
-  document.getElementById("accountSettings").classList.remove("hidden");
+function updateAccountStats(){
+  // Old local account stats removed.
 }
 
-function showAccountRecent(){
-  document.getElementById("accountDashboard").classList.add("hidden");
-  document.getElementById("accountRecent").classList.remove("hidden");
-  renderRecent();
-}
 
-function backToAccount(){
-  document.getElementById("accountSettings").classList.add("hidden");
-  document.getElementById("accountRecent").classList.add("hidden");
-  document.getElementById("accountDashboard").classList.remove("hidden");
-}
-
-function logoutLocalAccount(){
-  if(!confirm("Log out from this local profile? Your saved playlists and history will remain on this device.")) return;
-
-  localStorage.removeItem(ACCOUNT_KEY);
-  renderAccount();
-  toast("Logged out from local profile.");
-}
 
 function initializeApp(){
   loadTheme();
@@ -2153,7 +1996,8 @@ loadRadioStations();
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   GoogleAuthProvider,
-  signInWithPopup
+  signInWithPopup,
+  signOut
 } from
     "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
@@ -2181,6 +2025,8 @@ loadRadioStations();
   if(user){
     authScreen.classList.add("hidden");
     appShell.classList.remove("hidden");
+
+    window.renderAccount?.();
   }else{
     appShell.classList.add("hidden");
     authScreen.classList.remove("hidden");
@@ -2261,6 +2107,16 @@ window.signInWithGoogle = async function(){
 
   } catch(error) {
     status.textContent = error.code + ": " + error.message;
+  }
+};
+  window.logoutFromFirebase = async function(){
+  if(!confirm("Are you sure you want to log out?")) return;
+
+  try{
+    await signOut(window.firebaseAuth);
+    toast("Logged out successfully.");
+  }catch(error){
+    toast(error.message);
   }
 };
   console.log("MUSICO Firebase connected!");
