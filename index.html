@@ -476,6 +476,62 @@ input::placeholder,textarea::placeholder{color:#887d96}
   margin-top:10px;
   box-shadow:0 5px 18px #0004;
   }
+  /* MUSICO PROFILE CREATION */
+
+#profileSetupScreen input {
+  background: #181023;
+  color: white;
+  border: 1px solid #49345f;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+#profileSetupScreen label {
+  display: block;
+  margin-top: 12px;
+  color: #d0aaff;
+}
+
+.gender-option {
+  padding: 10px 13px;
+  border: 1px solid #49345f;
+  border-radius: 10px;
+  background: #181023;
+  color: white;
+}
+
+.avatar-option {
+  position: relative;
+  padding: 3px;
+  border: 2px solid #49345f;
+  border-radius: 12px;
+  background: #181023;
+  overflow: hidden;
+}
+
+.avatar-option img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+
+.avatar-option span {
+  display: block;
+  color: white;
+  padding: 4px;
+}
+
+.avatar-option.selected,
+.gender-option.selected {
+  border: 2px solid #c49aff;
+  background: #392052;
+}
+
+#profileSetupScreen button {
+  cursor: pointer;
+  }
 </style>
 </head>
 
@@ -524,6 +580,138 @@ input::placeholder,textarea::placeholder{color:#887d96}
     <p id="onlineAccountStatus"></p>
   </div>
 </div>
+
+<!-- MUSICO PROFILE CREATION -->
+<div id="profileSetupScreen" class="hidden" style="
+  min-height:100vh;
+  padding:22px 15px;
+  box-sizing:border-box;
+  background:#0b0712;
+  color:white;
+">
+  <div style="max-width:500px;margin:auto;">
+
+    <h1 style="text-align:center;color:#c49aff;">
+      ♫ MUSICO
+    </h1>
+    <h2>Create Your Profile</h2>
+    <p>Join the MUSICO family!</p>
+
+    <label>Username</label>
+    <input id="profileUsername" type="text"
+      placeholder="Enter a username"
+      maxlength="20"
+      style="width:100%;padding:13px;box-sizing:border-box;margin:8px 0 18px;">
+
+    <label>Age</label>
+    <input id="profileAge" type="number"
+      placeholder="Enter your age"
+      min="1" max="120"
+      style="width:100%;padding:13px;box-sizing:border-box;margin:8px 0 18px;">
+
+    <h3>Gender (Optional)</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" onclick="selectGender('Male')" class="gender-option">🚹 Male</button>
+      <button type="button" onclick="selectGender('Female')" class="gender-option">🚺 Female</button>
+      <button type="button" onclick="selectGender('Prefer not to say')" class="gender-option">Prefer not to say</button>
+    </div>
+
+    <h3>Choose Your Avatar</h3>
+    <div id="avatarGrid" style="
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+    ">
+
+      <button type="button" class="avatar-option" onclick="selectAvatar(1)">
+        <img src="avatars/avatar_01_cat.jpg">
+        <span>1</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(2)">
+        <img src="avatars/avatar_02_dog.jpg">
+        <span>2</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(3)">
+        <img src="avatars/avatar_03_panda.jpg">
+        <span>3</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(4)">
+        <img src="avatars/avatar_04_anime_cat.jpg">
+        <span>4</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(5)">
+        <img src="avatars/avatar_05_anime_gamer_boy.jpg">
+        <span>5</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(6)">
+        <img src="avatars/avatar_06_anime_girl_1.jpg">
+        <span>6</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(7)">
+        <img src="avatars/avatar_07_anime_boy_2.jpg">
+        <span>7</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(8)">
+        <img src="avatars/avatar_08_anime_girl_2.jpg">
+        <span>8</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(9)">
+        <img src="avatars/avatar_09_blue_sports_car.jpg">
+        <span>9</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(10)">
+        <img src="avatars/avatar_10_red_sports_car.jpg">
+        <span>10</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(11)">
+        <img src="avatars/avatar_11_black_supercar.jpg">
+        <span>11</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(12)">
+        <img src="avatars/avatar_12_sport_bike.jpg">
+        <span>12</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(13)">
+        <img src="avatars/avatar_13_block_game_hero.jpg">
+        <span>13</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(14)">
+        <img src="avatars/avatar_14_battle_game_hero.jpg">
+        <span>14</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(15)">
+        <img src="avatars/avatar_15_purple_gaming_hero.jpg">
+        <span>15</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(16)">
+        <img src="avatars/avatar_16_cute_hoodie_avatar.jpg">
+        <span>16</span>
+      </button>
+
+    </div>
+
+    <h3>Or Add Your Own Picture</h3>
+
+    <button type="button" onclick="document.getElementById('galleryPhoto').click()">Choose from Gallery</button>
+
+    <input id="galleryPhoto" type="file" accept="image/*" hidden>
+
+    <button type="button" onclick="document.getElementById('cameraPhoto').click()">Open Camera</button>
+
+    <input id="cameraPhoto" type="file" accept="image/*" capture="user" hidden>
+
+    <button type="button" onclick="importGooglePhoto()">Import Google Profile Picture</button>
+
+    <p id="profileStatus"></p>
+
+    <button type="button" onclick="saveMUSICOProfile()"
+      style="width:100%;padding:15px;margin-top:20px;background:#a66aff;color:white;border:0;border-radius:12px;">
+      Create Account
+    </button>
+
+  </div>
+</div>
+<!-- END PROFILE CREATION -->
 
 <div id="appShell" class="hidden">
 
@@ -707,22 +895,184 @@ input::placeholder,textarea::placeholder{color:#887d96}
   </div>
 </section>
 
+
 <!-- ACCOUNT -->
 <section id="account" class="page">
-  <h2>My MUSICO Account</h2>
 
+  <h2>♫ My Music Identity</h2>
+
+  <!-- PROFILE HEADER -->
+<div class="panel">
+
+  <div style="display:flex;align-items:center;gap:15px;">
+
+    <div id="accountAvatar"
+      style="width:75px;height:75px;border-radius:50%;
+      background:#302044;display:flex;align-items:center;
+      justify-content:center;font-size:32px;">
+      ♫
+    </div>
+
+    <div style="flex:1;">
+      <h2 id="accountUsername">MUSICO User</h2>
+
+      <p id="firebaseUserInfo">Loading account...</p>
+
+      <span style="color:#c49aff;font-size:12px;">
+        🔒 Private Account
+      </span>
+    </div>
+
+  </div>
+
+  <p id="accountBio" style="margin-top:18px;">
+    Music is my identity. ♫
+  </p>
+
+  <button onclick="openEditProfile()"
+    style="width:100%;margin-top:15px;">
+    ✏️ Edit Profile
+  </button>
+
+</div>
+  <!-- EDIT PROFILE PANEL -->
+<div class="panel hidden" id="editProfilePanel">
+
+  <h3>✏️ Edit My Profile</h3>
+
+  <label>Username</label>
+  <input id="editUsername" type="text"
+    maxlength="20" placeholder="Enter username">
+
+  <label>Bio</label>
+  <textarea id="editBio"
+    maxlength="120"
+    placeholder="Tell something about your music taste"></textarea>
+
+  <div style="display:flex;gap:10px;margin-top:15px;">
+
+    <button onclick="saveEditedProfile()">
+      Save Changes
+    </button>
+
+    <button onclick="closeEditProfile()">
+      Cancel
+    </button>
+
+  </div>
+
+  <p id="editProfileStatus"></p>
+
+</div>
+  
+  <!-- MUSICO BADGE VAULT -->
+  <div class="panel" id="badgeVault">
+
+    <h3>🏅 My Badge</h3>
+
+    <div style="display:flex;align-items:center;gap:15px;
+      padding:15px;background:#21152f;border-radius:12px;">
+
+      <div id="activeBadgeIcon"
+        style="font-size:38px;">♫</div>
+
+      <div>
+        <h3 id="activeBadgeName">No badge selected</h3>
+        <p id="activeBadgeDescription">
+          Your featured MUSICO badge will appear here.
+        </p>
+      </div>
+
+    </div>
+
+    <h3 style="margin-top:20px;">Badge Collection</h3>
+
+    <div id="badgeCollection"
+      style="display:grid;grid-template-columns:repeat(2,1fr);
+      gap:10px;">
+
+      <div class="panel">
+        🎧<br>
+        **Headphone**
+        <small>50,000 tickets</small>
+      </div>
+
+      <div class="panel">
+        𝕄<br>
+        **MUSICO Listener**
+        <small>100+ listening hours</small>
+      </div>
+
+      <div class="panel">
+        🐰<br>
+        **Bunny Soul**
+        <small>Limited collection</small>
+      </div>
+
+      <div class="panel">
+        🦋<br>
+        **Butterfly**
+        <small>50,000 tickets</small>
+      </div>
+
+    </div>
+
+    <p style="font-size:12px;color:#aaa;margin-top:12px;">
+      Badge ownership and ticket purchases will be connected later.
+    </p>
+
+  </div>
+
+
+  <!-- MUSIC TASTE -->
   <div class="panel">
-    <h3>♫ Account Details</h3>
-    <p id="firebaseUserInfo">Loading account...</p>
+    <h3>♫ My Music Taste</h3>
+    <div id="accountMusicTaste">
+      <p>Set your favourite music genres.</p>
+    </div>
+  </div>
 
-    <button
-      onclick="logoutFromFirebase()"
-      style="width:100%;margin-top:15px;"
-    >
+  <!-- CURRENTLY LISTENING -->
+  <div class="panel">
+    <h3>🎧 Currently Listening</h3>
+    <div id="accountCurrentSong">
+      <p>Your selected favourite song will appear here.</p>
+    </div>
+  </div>
+
+  <!-- SHARED PLAYLISTS -->
+  <div class="panel">
+    <h3>▤ Shared Playlists</h3>
+    <div id="accountSharedPlaylists">
+      <p>Your shared playlists will appear here.</p>
+    </div>
+  </div>
+
+  <!-- MUSIC ACTIVITY -->
+  <div class="panel">
+    <h3>♫ Music Activity</h3>
+    <div id="accountMusicActivity">
+      <p>Your music activity will appear here.</p>
+    </div>
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="panel">
+    <h3>🔒 Privacy & Security</h3>
+    <p>Your profile is private. Only approved followers can access your shared music and playlists.</p>
+    <p>Message access is limited to approved followers.</p>
+  </div>
+
+  <!-- LOGOUT -->
+  <div class="panel">
+    <button onclick="logoutFromFirebase()"
+      style="width:100%;margin-top:5px;">
       Log Out
     </button>
   </div>
+
 </section>
+
 
 <!-- FULL PLAYER -->
 
@@ -935,6 +1285,78 @@ const JAMENDO_CLIENT_ID = "eaec79e8";
 const STORAGE_KEY = "musico20_playlists";
 const RECENT_KEY = "musico20_recent";
 const ACCOUNT_KEY = "musico20_local_account";
+// MUSICO PROFILE SELECTION
+
+let selectedGender = "";
+let selectedAvatar = "";
+
+function selectGender(gender) {
+  selectedGender = gender;
+
+  document.querySelectorAll(".gender-option").forEach(button => {
+    button.classList.remove("selected");
+
+    if(button.textContent.includes(gender)) {
+      button.classList.add("selected");
+    }
+  });
+}
+
+function selectAvatar(number) {
+  selectedAvatar = "avatar_" + String(number).padStart(2, "0");
+
+  document.querySelectorAll(".avatar-option").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  const selectedButton = document.querySelector(
+    `.avatar-option:nth-child(${number})`
+  );
+
+  if(selectedButton) {
+    selectedButton.classList.add("selected");
+  }
+}
+  let selectedPhotoURL = "";
+
+function importGooglePhoto() {
+  const user = window.firebaseAuth?.currentUser;
+
+  if(user && user.photoURL) {
+    selectedPhotoURL = user.photoURL;
+
+    document.getElementById("profileStatus").textContent =
+      "Google profile picture selected!";
+
+    selectedAvatar = "";
+  } else {
+    document.getElementById("profileStatus").textContent =
+      "Google profile picture is not available.";
+  }
+}
+
+function handleProfilePhoto(event) {
+  const file = event.target.files[0];
+
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  selectedPhotoURL = URL.createObjectURL(file);
+  selectedAvatar = "";
+
+  document.getElementById("profileStatus").textContent =
+    "Picture selected successfully!";
+}
+
+document.getElementById("galleryPhoto")
+  .addEventListener("change", handleProfilePhoto);
+
+document.getElementById("cameraPhoto")
+  .addEventListener("change", handleProfilePhoto);
 
 let playlists = loadData();
 let currentPlaylist = null;
@@ -1898,18 +2320,150 @@ function createLocalAccount(){
   }
 }
 
-function renderAccount(){
+window.renderAccount = async function(){
+
   const info = document.getElementById("firebaseUserInfo");
+  const usernameElement = document.getElementById("accountUsername");
+  const avatarElement = document.getElementById("accountAvatar");
+
   const user = window.firebaseAuth?.currentUser;
 
-  if(!info) return;
+  if(!info || !user) return;
 
-  if(user){
-    info.textContent = user.displayName || user.email || "MUSICO Member";
-  }else{
-    info.textContent = "No account logged in.";
-  }
+  info.textContent = user.email || "MUSICO Member";
+
+  try {
+    const profileRef = doc(
+      window.firebaseDB,
+      "users",
+      user.uid
+    );
+
+    const snapshot = await getDoc(profileRef);
+
+    if(!snapshot.exists()) return;
+
+    const profile = snapshot.data();
+
+    if(usernameElement){
+      usernameElement.textContent = profile.username || "MUSICO User";
+      const bioElement = document.getElementById("accountBio");
+
+if(bioElement){
+  bioElement.textContent =
+    profile.bio || "Music is my identity. ♫";
 }
+    }
+
+    if(avatarElement){
+
+      if(profile.photoURL){
+        avatarElement.innerHTML = "";
+
+        const img = document.createElement("img");
+        img.src = profile.photoURL;
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        img.style.borderRadius = "50%";
+
+        avatarElement.appendChild(img);
+
+      }else if(profile.avatarId){
+        avatarElement.textContent = "♫";
+      }
+    }
+
+  } catch(error) {
+    console.error("Account loading error:", error);
+  }
+};
+
+function updateAccountStats(){
+  // Old local account stats removed.
+}
+  function openEditProfile(){
+
+  const panel = document.getElementById("editProfilePanel");
+
+  document.getElementById("editUsername").value =
+    document.getElementById("accountUsername").textContent;
+
+  document.getElementById("editBio").value =
+    document.getElementById("accountBio").textContent;
+
+  panel.classList.remove("hidden");
+}
+
+function closeEditProfile(){
+
+  document.getElementById("editProfilePanel")
+    .classList.add("hidden");
+
+}
+
+async function saveEditedProfile(){
+
+  const user = window.firebaseAuth?.currentUser;
+
+  if(!user) return;
+
+  const username =
+    document.getElementById("editUsername").value.trim();
+
+  const bio =
+    document.getElementById("editBio").value.trim();
+
+  const status =
+    document.getElementById("editProfileStatus");
+
+  if(username.length < 3 || username.length > 20){
+    status.textContent = "Username must be 3–20 characters.";
+    return;
+  }
+
+  if(!/^[a-zA-Z0-9_ ]+$/.test(username)){
+    status.textContent = "Use letters, numbers and underscore only.";
+    return;
+  }
+
+  if(bio.length > 120){
+    status.textContent = "Bio must be under 120 characters.";
+    return;
+  }
+
+  status.textContent = "Saving...";
+
+  try{
+
+    const profileRef = doc(
+      window.firebaseDB,
+      "users",
+      user.uid
+    );
+
+    await setDoc(profileRef, {
+      username: username,
+      bio: bio
+    }, { merge: true });
+
+    document.getElementById("accountUsername")
+      .textContent = username;
+
+    document.getElementById("accountBio")
+      .textContent = bio;
+
+    status.textContent = "Profile updated successfully!";
+
+    closeEditProfile();
+
+  }catch(error){
+
+    console.error(error);
+    status.textContent = "Could not save: " + error.message;
+
+  }
+  }
 
 function updateAccountStats(){
   // Old local account stats removed.
@@ -2001,8 +2555,12 @@ loadRadioStations();
 } from
     "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-  import { getFirestore } from
-    "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyCpy1nDfVacBw6xC7O0Gpd7jSnCfMq5Hmg",
@@ -2017,20 +2575,126 @@ loadRadioStations();
 
   window.firebaseAuth = getAuth(app);
   window.firebaseDB = getFirestore(app);
-  onAuthStateChanged(window.firebaseAuth, (user) => {
+  window.saveMUSICOProfile = async function() {
+  const user = window.firebaseAuth.currentUser;
+
+  if(!user) {
+    alert("Please login first.");
+    return;
+  }
+
+  const username = document
+    .getElementById("profileUsername").value.trim();
+
+  const ageValue = document
+    .getElementById("profileAge").value.trim();
+
+  const age = Number(ageValue);
+
+  if(username.length < 3 || username.length > 20) {
+    alert("Username must be 3 to 20 characters.");
+    return;
+  }
+
+  if(!/^[a-zA-Z0-9_ ]+$/.test(username)) {
+    alert("Username can contain letters, numbers and underscore only.");
+    return;
+  }
+
+  if(!ageValue || !Number.isInteger(age) || age < 1 || age > 120) {
+    alert("Please enter a valid age.");
+    return;
+  }
+
+  if(!selectedAvatar && !selectedPhotoURL) {
+    alert("Please select an avatar or profile picture.");
+    return;
+  }
+
+  const profile = {
+    username: username,
+    age: age
+  };
+
+  if(selectedGender) {
+    profile.gender = selectedGender;
+  }
+
+  if(selectedAvatar) {
+    profile.avatarId = selectedAvatar;
+  }
+
+  if(selectedPhotoURL && user.photoURL &&
+     selectedPhotoURL === user.photoURL) {
+    profile.photoURL = selectedPhotoURL;
+  }
+
+  try {
+    await setDoc(doc(window.firebaseDB, "users", user.uid), profile);
+
+    document.getElementById("profileStatus").textContent =
+      "Profile saved successfully!";
+
+    document.getElementById("profileSetupScreen").classList.add("hidden");
+
+document.getElementById("appShell").classList.remove("hidden");
+
+window.renderAccount?.();
+
+alert("Welcome to MUSICO!");
+
+  } catch(error) {
+    console.error(error);
+    alert("Profile save failed: " + error.message);
+  }
+};
+  onAuthStateChanged(window.firebaseAuth, async (user) => {
   const authScreen = document.getElementById("authScreen");
   const appShell = document.getElementById("appShell");
+  const profileScreen = document.getElementById("profileSetupScreen");
   const message = document.getElementById("authMessage");
 
-  if(user){
+  if(user) {
     authScreen.classList.add("hidden");
-    appShell.classList.remove("hidden");
-
-    window.renderAccount?.();
-  }else{
     appShell.classList.add("hidden");
+    profileScreen.classList.add("hidden");
+
+    try {
+      const profileRef = doc(
+        window.firebaseDB,
+        "users",
+        user.uid
+      );
+
+      const profileSnapshot = await getDoc(profileRef);
+
+      if(profileSnapshot.exists()) {
+        profileScreen.classList.add("hidden");
+        appShell.classList.remove("hidden");
+
+        window.renderAccount?.();
+
+      } else {
+        appShell.classList.add("hidden");
+        profileScreen.classList.remove("hidden");
+      }
+
+    } catch(error) {
+      console.error("Profile check error:", error);
+
+      document.getElementById("profileStatus").textContent =
+        "Could not check your profile. Please refresh and try again.";
+
+      profileScreen.classList.remove("hidden");
+    }
+
+  } else {
+    appShell.classList.add("hidden");
+    profileScreen.classList.add("hidden");
     authScreen.classList.remove("hidden");
-    message.textContent = "Please log in or create your account.";
+
+    message.textContent =
+      "Please log in or create your account.";
   }
 });
 
