@@ -481,6 +481,52 @@ input::placeholder,textarea::placeholder{color:#887d96}
 
 <body>
 
+<div id="authScreen" style="
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  text-align:center;
+">
+  <div style="width:100%;max-width:350px;">
+    <h1>♫ MUSICO</h1>
+    <p id="authMessage">Checking your account...</p>
+
+    <input
+      id="onlineEmail"
+      type="email"
+      placeholder="Enter your email"
+      autocomplete="email"
+      style="width:100%;box-sizing:border-box;margin:10px 0;padding:13px;"
+    >
+
+    <input
+      id="onlinePassword"
+      type="password"
+      placeholder="Enter password"
+      autocomplete="current-password"
+      style="width:100%;box-sizing:border-box;margin:10px 0;padding:13px;"
+    >
+
+    <button onclick="signUpWithFirebase()" style="width:100%;margin-top:10px;">
+      Create Account
+    </button>
+
+    <button onclick="loginWithFirebase()" style="width:100%;margin-top:10px;">
+      Log In
+    </button>
+
+    <button onclick="signInWithGoogle()" style="width:100%;margin-top:10px;">
+      Continue with Google
+    </button>
+
+    <p id="onlineAccountStatus"></p>
+  </div>
+</div>
+
+<div id="appShell" class="hidden">
+
 <header class="top-header">
   <div class="logo">♫ <span>MUSICO</span> 2.0</div>
 
@@ -984,6 +1030,7 @@ input::placeholder,textarea::placeholder{color:#887d96}
 
 </div>
 </section>
+</div>
 
   
 <script>
@@ -2102,6 +2149,7 @@ loadRadioStations();
 
   import {
   getAuth,
+  onAuthStateChanged,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   GoogleAuthProvider,
@@ -2125,6 +2173,20 @@ loadRadioStations();
 
   window.firebaseAuth = getAuth(app);
   window.firebaseDB = getFirestore(app);
+  onAuthStateChanged(window.firebaseAuth, (user) => {
+  const authScreen = document.getElementById("authScreen");
+  const appShell = document.getElementById("appShell");
+  const message = document.getElementById("authMessage");
+
+  if(user){
+    authScreen.classList.add("hidden");
+    appShell.classList.remove("hidden");
+  }else{
+    appShell.classList.add("hidden");
+    authScreen.classList.remove("hidden");
+    message.textContent = "Please log in or create your account.";
+  }
+});
 
   window.signUpWithFirebase = async function(){
     const email = document.getElementById("onlineEmail").value.trim();
