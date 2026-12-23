@@ -1143,13 +1143,262 @@ input::placeholder,textarea::placeholder{color:#887d96}
   <button onclick="go('library')" data-page="library">
     <span>▤</span>Library
   </button>
-  <button onclick="go('settings')" data-page="settings">
-    <span>⚙</span>Settings
+  <button onclick="go('ultra')" data-page="ultra">
+  <span>♛</span>ULTRA
   </button>
   <button onclick="go('account')" data-page="account">
     <span>♙</span>Account
   </button>
 </nav>
+  <!-- ULTRA PREMIUM -->
+<section id="ultra" class="page">
+
+  <h2>♛ MUSICO ULTRA</h2>
+
+  <div class="panel" style="text-align:center;padding:25px;">
+
+    <div style="font-size:55px;">♛</div>
+
+    <h2>Welcome to ULTRA</h2>
+
+    <p>Your music. Your rewards. Your membership.</p>
+
+  </div>
+
+  <!-- MUSICO TICKET WALLET -->
+<div class="panel" id="ultraTicketWallet">
+
+  <h3>🎟️ My Ticket Wallet</h3>
+
+  <div style="
+    background:#321B50;
+    border:2px solid #D7B36B;
+    border-radius:12px;
+    padding:22px 15px;
+    color:#F2D18C;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  ">
+
+    <div style="
+      border:1px solid #C9A45D;
+      border-radius:8px;
+      padding:18px 10px;
+    ">
+
+      <p style="font-size:12px;letter-spacing:3px;">
+        ♫ MUSICO ♫
+      </p>
+
+      <h2 style="
+        font-size:27px;
+        margin:15px 0;
+        color:#F2D18C;
+      ">
+        MUSIC REWARD
+      </h2>
+
+      <h3 style="letter-spacing:4px;">
+        TICKET
+      </h3>
+
+      <div style="
+        height:1px;
+        background:#C9A45D;
+        margin:18px 0;
+      "></div>
+
+      <div style="font-size:12px;letter-spacing:2px;">
+        YOUR TICKET BALANCE
+      </div>
+
+      <h1 id="ultraTicketBalance"
+        style="font-size:35px;margin:10px 0;">
+        0
+      </h1>
+
+      <p style="font-size:11px;">
+        MUSICO ULTRA REWARDS
+      </p>
+
+    </div>
+
+  </div>
+
+  <div style="
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:15px;
+  ">
+
+    <div style="background:#21152F;padding:15px;border-radius:10px;">
+      <small>Earned Tickets</small>
+      <h3 id="ultraEarnedTickets">0</h3>
+    </div>
+
+    <div style="background:#21152F;padding:15px;border-radius:10px;">
+      <small>Redeemed Tickets</small>
+      <h3 id="ultraRedeemedTickets">0</h3>
+    </div>
+
+  </div>
+
+  <p style="font-size:11px;color:#aaa;margin-top:12px;">
+    Ticket balances will be connected to the secure reward system.
+  </p>
+
+</div>
+  <!-- EARN MUSICO TICKETS -->
+<div class="panel" id="earnTickets">
+
+  <h3>🎁 Earn MUSICO Tickets</h3>
+
+  <div class="panel">
+    <h3>🎧 Music Listening</h3>
+    <p>Listen to music and earn reward tickets.</p>
+    <small>Verified listening rewards</small>
+  </div>
+
+  <div class="panel">
+    <h3>🔥 Daily Login Streak</h3>
+    <p>Visit MUSICO daily and maintain your streak.</p>
+    <small>Daily reward system</small>
+  </div>
+
+  <div class="panel">
+    <h3>🎉 Events & Challenges</h3>
+    <p>Participate in special music events and challenges.</p>
+    <small>Limited-time rewards</small>
+  </div>
+
+</div>
+
+<!-- MUSICO MEMBERSHIP CARD -->
+<div class="panel" id="ultraMembershipCard">
+  <h3>👑 MUSICO MEMBERSHIP</h3>
+
+  <div style="
+    background:#21152F;
+    border:2px solid #D7B36B;
+    border-radius:12px;
+    padding:22px 16px;
+    text-align:center;
+    color:#F2D18C;
+  ">
+    <div style="
+      border:1px solid #C9A45D;
+      border-radius:8px;
+      padding:20px 12px;
+    ">
+      <p style="letter-spacing:3px;font-size:12px;">
+        ♫ MUSICO ♫
+      </p>
+
+      <h2 style="margin:16px 0;">
+        ULTRA
+      </h2>
+
+      <div style="
+        height:1px;
+        background:#C9A45D;
+        margin:15px 0;
+      "></div>
+
+      <h3 id="ultraMembership">
+        No active membership
+      </h3>
+
+      <p style="font-size:11px;margin-top:12px;">
+        YOUR MUSIC. YOUR MEMBERSHIP.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- MUSICO BADGE REDEMPTION -->
+<div class="panel" id="ultraBadgeRedemption">
+  <h3>🏅 BADGE REDEMPTION</h3>
+
+  <div style="
+    background:#21152F;
+    border:2px solid #D7B36B;
+    border-radius:12px;
+    padding:20px 15px;
+    text-align:center;
+    color:#F2D18C;
+  ">
+    <div style="
+      border:1px solid #C9A45D;
+      border-radius:8px;
+      padding:18px 10px;
+    ">
+      <div style="font-size:42px;">🏅</div>
+
+      <h2>MUSICO BADGE VAULT</h2>
+
+      <p style="font-size:13px;">
+        Collect badges. Show your music identity.
+      </p>
+
+      <div style="
+        height:1px;
+        background:#C9A45D;
+        margin:18px 0;
+      "></div>
+
+      <button onclick="go('account')">
+        OPEN BADGE VAULT →
+      </button>
+    </div>
+  </div>
+</div>
+
+  <!-- MUSICO TRANSACTION HISTORY -->
+<div class="panel" id="ultraTransactionHistory">
+
+  <h3>📜 TRANSACTION HISTORY</h3>
+
+  <div style="
+    background:#21152F;
+    border:2px solid #D7B36B;
+    border-radius:12px;
+    padding:18px 14px;
+    color:#F2D18C;
+  ">
+
+    <div style="text-align:center;padding:12px;">
+      <div style="font-size:38px;">📜</div>
+      <h3>MUSICO RECORDS</h3>
+      <p style="font-size:12px;">
+        Your reward activity in one place.
+      </p>
+    </div>
+
+    <div style="
+      height:1px;
+      background:#C9A45D;
+      margin:12px 0;
+    "></div>
+
+    <div id="ultraTransactionList"
+      style="text-align:center;padding:15px 5px;">
+
+      <p style="font-size:14px;">
+        No transactions yet.
+      </p>
+
+      <small style="color:#B9A9C9;">
+        Your ticket and badge activity will appear here.
+      </small>
+
+    </div>
+
+  </div>
+</div>
+
+</section>
 <!-- SETTINGS -->
 <section id="settings" class="page">
   <h2>⚙ Settings</h2>
@@ -2339,7 +2588,7 @@ window.renderAccount = async function(){
       user.uid
     );
 
-    const snapshot = await getDoc(profileRef);
+  const snapshot = await window.firestoreGetDoc(profileRef);
 
     if(!snapshot.exists()) return;
 
@@ -2436,16 +2685,16 @@ async function saveEditedProfile(){
 
   try{
 
-    const profileRef = doc(
-      window.firebaseDB,
-      "users",
-      user.uid
-    );
+    const profileRef = window.firestoreDoc(
+  window.firebaseDB,
+  "users",
+  user.uid
+);
 
-    await setDoc(profileRef, {
-      username: username,
-      bio: bio
-    }, { merge: true });
+await window.firestoreSetDoc(profileRef, {
+  username: username,
+  bio: bio
+}, { merge: true });
 
     document.getElementById("accountUsername")
       .textContent = username;
@@ -2575,6 +2824,9 @@ loadRadioStations();
 
   window.firebaseAuth = getAuth(app);
   window.firebaseDB = getFirestore(app);
+  window.firestoreDoc = doc;
+window.firestoreGetDoc = getDoc;
+window.firestoreSetDoc = setDoc;
   window.saveMUSICOProfile = async function() {
   const user = window.firebaseAuth.currentUser;
 
@@ -2660,7 +2912,7 @@ alert("Welcome to MUSICO!");
     profileScreen.classList.add("hidden");
 
     try {
-      const profileRef = doc(
+      const profileRef = window.firestoreDoc(
         window.firebaseDB,
         "users",
         user.uid
@@ -2673,6 +2925,7 @@ alert("Welcome to MUSICO!");
         appShell.classList.remove("hidden");
 
         window.renderAccount?.();
+        await window.loadUltraWallet(user);
 
       } else {
         appShell.classList.add("hidden");
@@ -2697,6 +2950,40 @@ alert("Welcome to MUSICO!");
       "Please log in or create your account.";
   }
 });
+  window.loadUltraWallet = async function(user) {
+  const API_URL =
+    "https://musico-rewards-api.noshiii611.workers.dev";
+
+  try {
+    const idToken = await user.getIdToken();
+
+    const response = await fetch(API_URL + "/wallet", {
+      method: "GET",
+      headers: {
+        "Authorization": "Bearer " + idToken
+      }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Wallet loading failed");
+    }
+
+    document.getElementById("ultraTicketBalance").textContent =
+      data.wallet.balance;
+
+    document.getElementById("ultraEarnedTickets").textContent =
+      data.wallet.earned;
+
+    document.getElementById("ultraRedeemedTickets").textContent =
+      data.wallet.redeemed;
+
+  } catch (error) {
+    console.error("Wallet error:", error);
+    console.log("Wallet could not be loaded:", error.message);
+  }
+};
 
   window.signUpWithFirebase = async function(){
     const email = document.getElementById("onlineEmail").value.trim();
