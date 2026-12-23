@@ -1317,43 +1317,101 @@ input::placeholder,textarea::placeholder{color:#887d96}
   </div>
 </div>
 
-<!-- MUSICO BADGE REDEMPTION -->
+
+<!-- MUSICO BADGE VAULT -->
 <div class="panel" id="ultraBadgeRedemption">
-  <h3>🏅 BADGE REDEMPTION</h3>
+
+  <h3>🏆 MUSICO BADGE VAULT</h3>
+
+  <p style="font-size:13px;color:#BFAED5;">
+    Collect exclusive badges and show your music identity.
+  </p>
 
   <div style="
-    background:#21152F;
+    background:linear-gradient(145deg,#21152F,#100B18);
     border:2px solid #D7B36B;
-    border-radius:12px;
-    padding:20px 15px;
+    border-radius:16px;
+    padding:22px 15px;
     text-align:center;
     color:#F2D18C;
   ">
+
     <div style="
-      border:1px solid #C9A45D;
-      border-radius:8px;
-      padding:18px 10px;
+      font-size:48px;
+      margin-bottom:10px;
+    ">♛</div>
+
+    <h2 style="
+      letter-spacing:3px;
+      font-family:Georgia,serif;
     ">
-      <div style="font-size:42px;">🏅</div>
+      BADGE VAULT
+    </h2>
 
-      <h2>MUSICO BADGE VAULT</h2>
+    <p style="font-size:12px;color:#D8C5E8;">
+      YOUR COLLECTION. YOUR IDENTITY.
+    </p>
 
-      <p style="font-size:13px;">
-        Collect badges. Show your music identity.
-      </p>
+    <button onclick="openBadgeVault()" style="
+      margin-top:15px;
+      width:100%;
+      padding:14px;
+      background:linear-gradient(90deg,#C49AFF,#8A55D7);
+      color:white;
+      border:1px solid #E4C8FF;
+      border-radius:10px;
+      font-weight:bold;
+      letter-spacing:1px;
+    ">
+      OPEN BADGE VAULT
+    </button>
 
-      <div style="
-        height:1px;
-        background:#C9A45D;
-        margin:18px 0;
-      "></div>
-
-      <button onclick="go('account')">
-        OPEN BADGE VAULT →
-      </button>
-    </div>
   </div>
 </div>
+
+<!-- BADGE VAULT SCREEN -->
+<div id="badgeVaultScreen" class="hidden">
+
+  <div class="panel">
+
+    <button onclick="closeBadgeVault()">
+      ← BACK TO ULTRA
+    </button>
+
+    <h2 style="text-align:center;">
+      ♛ BADGE VAULT
+    </h2>
+
+    <div style="
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:20px;
+    ">
+
+      <button onclick="showBadgeTab('buy')">
+        BUY BADGES
+      </button>
+
+      <button onclick="showBadgeTab('owned')">
+        OWNED BADGES
+      </button>
+
+    </div>
+
+    <div id="badgeBuySection">
+      <h3>AVAILABLE BADGES</h3>
+      <p>Exclusive MUSICO badges will appear here.</p>
+    </div>
+
+    <div id="badgeOwnedSection" class="hidden">
+      <h3>YOUR OWNED BADGES</h3>
+      <p>Your collected badges will appear here.</p>
+    </div>
+
+  </div>
+</div>
+
 
   <!-- MUSICO TRANSACTION HISTORY -->
 <div class="panel" id="ultraTransactionHistory">
@@ -2788,6 +2846,31 @@ async function loadRadioStations(){
 }
 
 loadRadioStations();
+  function openBadgeVault() {
+  document.getElementById("ultraBadgeRedemption")
+    .classList.add("hidden");
+
+  document.getElementById("badgeVaultScreen")
+    .classList.remove("hidden");
+
+  showBadgeTab("buy");
+}
+
+function closeBadgeVault() {
+  document.getElementById("badgeVaultScreen")
+    .classList.add("hidden");
+
+  document.getElementById("ultraBadgeRedemption")
+    .classList.remove("hidden");
+}
+
+function showBadgeTab(tab) {
+  document.getElementById("badgeBuySection")
+    .classList.toggle("hidden", tab !== "buy");
+
+  document.getElementById("badgeOwnedSection")
+    .classList.toggle("hidden", tab !== "owned");
+}
 </script>
 <script type="module">
   import { initializeApp } from
