@@ -532,6 +532,108 @@ input::placeholder,textarea::placeholder{color:#887d96}
 #profileSetupScreen button {
   cursor: pointer;
   }
+  
+/* MUSICO PREMIUM BADGE VAULT */
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.badge-card {
+  background: linear-gradient(145deg, #21152f, #120d1c);
+  border: 1px solid #49345f;
+  border-radius: 16px;
+  padding: 14px 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.badge-art {
+  width: 100px;
+  height: 100px;
+  margin: 5px auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-art svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.badge-card h4 {
+  color: #ead7ff;
+  font-size: 13px;
+  margin: 8px 0;
+  letter-spacing: 1px;
+}
+
+.badge-card p {
+  color: #b9a9c9;
+  font-size: 11px;
+  line-height: 1.5;
+  min-height: 32px;
+}
+
+.badge-price {
+  color: #e6c47c;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.badge-action {
+  width: 100%;
+  padding: 10px 5px;
+  border-radius: 9px;
+  border: 1px solid #a66aff;
+  background: linear-gradient(90deg, #7542ae, #a66aff);
+  color: white;
+  font-weight: bold;
+  font-size: 11px;
+}
+  
+/* MUSICO FOUNDER BADGE */
+
+.founder-badge {
+  background: linear-gradient(145deg, #241a0b, #090806);
+  border: 1px solid #d8ae55;
+  box-shadow: 0 0 18px #d8ae5533;
+  border-radius: 18px;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.founder-art {
+  width: 125px;
+  height: 125px;
+  margin: auto;
+}
+
+.founder-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.founder-title {
+  color: #f4d58a;
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.founder-subtitle {
+  color: #c5a96e;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+
 </style>
 </head>
 
@@ -1399,10 +1501,90 @@ input::placeholder,textarea::placeholder{color:#887d96}
 
     </div>
 
-    <div id="badgeBuySection">
-      <h3>AVAILABLE BADGES</h3>
-      <p>Exclusive MUSICO badges will appear here.</p>
+  
+<div id="badgeBuySection">
+  <h3>AVAILABLE BADGES</h3>
+
+
+  
+
+
+
+    <!-- 83x2 LEGEND -->
+    <div class="badge-card">
+      <div class="badge-art">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="musicBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c5f8ff"/>
+              <stop offset="50%" stop-color="#269edc"/>
+              <stop offset="100%" stop-color="#123c83"/>
+            </linearGradient>
+          </defs>
+          <path d="M60 5 L105 30 L105 85 L60 112 L15 85 L15 30 Z"
+            fill="#102747" stroke="url(#musicBlue)" stroke-width="4"/>
+          <path d="M35 59 V42 Q35 22 60 22 Q85 22 85 42 V59"
+            fill="none" stroke="#b8efff" stroke-width="7" stroke-linecap="round"/>
+          <rect x="29" y="53" width="13" height="26" rx="6" fill="#61cfff"/>
+          <rect x="78" y="53" width="13" height="26" rx="6" fill="#61cfff"/>
+          <path d="M45 86 Q60 100 75 86" fill="none" stroke="#b8efff" stroke-width="3"/>
+          <path d="M52 46 V34 L67 30 V43" fill="none" stroke="#fff" stroke-width="3"/>
+          <circle cx="50" cy="47" r="4" fill="#fff"/>
+          <circle cx="65" cy="44" r="4" fill="#fff"/>
+        </svg>
+      </div>
+      <h4>83×2 LEGEND</h4>
+      <p>For completing the 83-day music challenge.</p>
+      <div class="badge-price">CHALLENGE REWARD</div>
+      <button class="badge-action" disabled>LOCKED</button>
     </div>
+
+  </div>
+</div>
+  <div id="founderBadgeSection" class="hidden">
+  <h3>♛ FOUNDER EXCLUSIVE</h3>
+  <!-- MUSICO FOUNDER BADGE -->
+<div class="founder-badge">
+
+  <div class="founder-art">
+    <svg viewBox="0 0 140 140">
+      <defs>
+        <linearGradient id="founderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff3bd"/>
+          <stop offset="45%" stop-color="#e5b84e"/>
+          <stop offset="100%" stop-color="#80500c"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Feather -->
+      <path d="M29 104 Q4 57 57 12 Q76 55 29 104Z"
+        fill="url(#founderGold)"
+        stroke="#ffe6a0" stroke-width="2"/>
+
+      <path d="M29 104 Q45 59 57 12 M29 104 L17 65 M29 104 L48 72 M29 104 L18 83"
+        fill="none" stroke="#fff0bd" stroke-width="2"/>
+
+      <!-- Ø letter -->
+      <circle cx="77" cy="65" r="27"
+        fill="none" stroke="url(#founderGold)" stroke-width="6"/>
+
+      <path d="M57 85 L97 45"
+        stroke="#f9dc91" stroke-width="5"/>
+
+      <!-- M letter -->
+      <path d="M65 103 V76 L82 94 L99 76 V103"
+        fill="none" stroke="#ffe2a0"
+        stroke-width="5" stroke-linejoin="round"/>
+
+    </svg>
+  </div>
+
+  <div class="founder-title">MUSICO FOUNDER</div>
+  <div class="founder-subtitle">OWNER OF MUSICO · Øℳ</div>
+
+</div>
+  </div>
+
 
     <div id="badgeOwnedSection" class="hidden">
       <h3>YOUR OWNED BADGES</h3>
@@ -2868,11 +3050,23 @@ function closeBadgeVault() {
 }
 
 function showBadgeTab(tab) {
+
   document.getElementById("badgeBuySection")
     .classList.toggle("hidden", tab !== "buy");
 
   document.getElementById("badgeOwnedSection")
     .classList.toggle("hidden", tab !== "owned");
+
+  const founderSection =
+    document.getElementById("founderBadgeSection");
+
+  if (founderSection) {
+    founderSection.classList.toggle(
+      "hidden",
+      tab !== "owned" ||
+      window.musicoIsFounder !== true
+    );
+  }
 }
 </script>
 <script type="module">
@@ -3012,6 +3206,7 @@ alert("Welcome to MUSICO!");
 
         window.renderAccount?.();
         await window.loadUltraWallet(user);
+        await window.verifyMusicoFounder(user);
 
       } else {
         appShell.classList.add("hidden");
@@ -3151,9 +3346,59 @@ window.signInWithGoogle = async function(){
 
   try{
     await signOut(window.firebaseAuth);
+    window.musicoIsFounder = false;
+
+document.getElementById("founderBadgeSection")
+  ?.classList.add("hidden");
     toast("Logged out successfully.");
   }catch(error){
     toast(error.message);
+  }
+};
+  window.verifyMusicoFounder = async function(user) {
+  const section = document.getElementById("founderBadgeSection");
+
+  if (!section || !user) return;
+
+  section.classList.add("hidden");
+    window.musicoIsFounder = false;
+
+  try {
+    const token = await user.getIdToken();
+
+    const res = await fetch(
+      "https://musico-rewards-api.noshiii611.workers.dev/founder",
+      {
+        headers: {
+          Authorization: "Bearer " + token
+        }
+      }
+    );
+
+    if (!res.ok) {
+  window.musicoIsFounder = false;
+  return;
+    }
+
+    const data = await res.json();
+
+    if (data.success && data.isFounder === true) {
+  window.musicoIsFounder = true;
+
+  const ownedSection =
+    document.getElementById("badgeOwnedSection");
+
+  section.classList.toggle(
+    "hidden",
+    !ownedSection || ownedSection.classList.contains("hidden")
+  );
+
+} else {
+  window.musicoIsFounder = false;
+    }
+
+  } catch (error) {
+    console.error("Founder verification failed:", error);
   }
 };
   console.log("MUSICO Firebase connected!");
