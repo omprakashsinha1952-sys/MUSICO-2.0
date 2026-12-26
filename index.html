@@ -2344,61 +2344,148 @@ function handleLiveSearch(){
 let searchTracks=[];
 
 async function searchMusic(){
-  const query=document.getElementById("onlineSearch").value.trim();
-  const results=document.getElementById("onlineResults");
+
+  const query =
+    document.getElementById("onlineSearch").value.trim();
+
+  const results =
+    document.getElementById("onlineResults");
 
   if(!query){
     toast("Enter a song or artist name.");
     return;
   }
 
-  results.innerHTML='<div class="empty">Searching music...</div>';
+  results.innerHTML =
+    '<div class="empty">Searching music...</div>';
+
+  // Save search history
   let history = [];
 
-try{
-  history = JSON.parse(
-    localStorage.getItem("musico20_search_history")
-  ) || [];
-}catch(e){
-  history = [];
-}
-
-history = [
-  query,
-  ...history.filter(item =>
-    item.toLowerCase() !== query.toLowerCase()
-  )
-].slice(0,20);
-
-localStorage.setItem(
-  "musico20_search_history",
-  JSON.stringify(history)
-);
-
   try{
-    const url="https://api.jamendo.com/v3.0/tracks/"+
-      "?client_id="+encodeURIComponent(JAMENDO_CLIENT_ID)+
-      "&format=json"+
-      "&limit=25"+
-      "&search="+encodeURIComponent(query)+
-      "&audioformat=mp32";
-
-    const response=await fetch(url);
-    if(!response.ok) throw new Error("Search request failed");
-
-    const data=await response.json();
-    searchTracks=data.results || [];
-
-    if(!searchTracks.length){
-      results.innerHTML='<div class="empty">No tracks found. Try another search.</div>';
-      return;
-    }
-
-    renderTracks(searchTracks,"onlineResults");
-  }catch(error){
-    results.innerHTML='<div class="empty">Music search failed. Check your internet connection and try again.</div>';
+    history = JSON.parse(
+      localStorage.getItem("musico20_search_history")
+    ) || [];
+  }catch(e){
+    history = [];
   }
-}
+
+  history = [
+    query,
+    ...history.filter(item =>
+      item.toLowerCase() !== query.toLowerCase()
+    )
+  ].slice(0,20);
+
+  localStorage.setItem(
+    "musico20_search_history",
+    JSON.stringify(history)
+  );
+
+  // Search both music providers
+  const jamendoRequest = fetch(
+    "https://api.jamendo.com/v3.0/tracks/" +
+    "?client_id=" + encodeURIComponent(JAMENDO_CLIENT_ID) +
+    "&format=json&limit=25" +
+    "&search=" + encodeURIComponent(query) +
+    "&audioformat=mp32"
+  ).then(async response => {
+    if(!response.ok) throw new Error("Jamendo failed");
+    return response.json();
+  });
+
+  const audiusRequest = fetch(
+    "https://api.audius.co/v1/tracks/search" +
+    "?query=" + encodeURIComponent(query) +
+    "&limit=25"
+  ).then(async response => {
+    if(!response.ok) throw new Error("Audius failed");
+    return response.json();
+  });
+
+  const [jamendoResult, audiusResult] =
+    await Promise.allSettled([
+      jamendoRequest,
+      audiusRequest
+    ]);
+
+  let jamendoTracks = [];
+  let audiusTracks = [];
+
+  if(jamendoResult.status === "fulfilled"){
+    jamendoTracks =
+      jamendoResult.value.results || [];
+  }
+
+  if(audiusResult.status === "fulfilled"){
+    audiusTracks =
+      (audiusResult.value.data || [])
+      .filter(track => track.is_streamable !== false)
+      .map(normalizeAudiusTrack)
+      .filter(Boolean);
+  }
+
+  searchTracks = [
+    ...jamendoTracks,
+    ...audiusTracks
+  ];
+
+  if(!searchTracks.length){
+
+    results.innerHTML =
+      '<div class="empty">' +
+      'No tracks found. Try another search.' +
+      '</div>';
+
+    return;
+  }
+
+  renderTracks(searchTracks,"onlineResults");
+
+  if(
+    jamendoResult.status === "rejected" &&
+    audiusResult.status === "rejected"
+  ){
+    results.innerHTML =
+      '<div class="empty">Music search failed. Check your internet connection.</div>';
+  }
+  }
+  function normalizeAudiusTrack(track){
+
+  const id = track.id || track.track_id;
+
+  if(!id) return null;
+
+  return {
+    id: "audius_" + id,
+    audiusTrackId: id,
+    provider: "audius",
+
+    name: track.title || track.name || "Unknown Track",
+
+    artist_name:
+      track.user?.name ||
+      track.user?.handle ||
+      track.artist_name ||
+      "Unknown Artist",
+
+    image:
+      track.artwork?.["480x480"] ||
+      track.artwork?.["150x150"] ||
+      track.image ||
+      "",
+
+    audio:
+      "https://api.audius.co/v1/tracks/" +
+      encodeURIComponent(id) + "/stream",
+
+    duration: track.duration || 0,
+    license: track.license || "Unknown"
+  };
+  }
+
+  
+
 let trendingTracks = [];
 
 async function loadTrendingMusic(){
