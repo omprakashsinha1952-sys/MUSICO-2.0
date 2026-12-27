@@ -2909,11 +2909,11 @@ window.renderAccount = async function(){
   info.textContent = user.email || "MUSICO Member";
 
   try {
-    const profileRef = doc(
-      window.firebaseDB,
-      "users",
-      user.uid
-    );
+    const profileRef = window.firestoreDoc(
+  window.firebaseDB,
+  "users",
+  user.uid
+);
 
   const snapshot = await window.firestoreGetDoc(profileRef);
 
