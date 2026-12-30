@@ -1020,9 +1020,14 @@ input::placeholder,textarea::placeholder{color:#887d96}
 
       <p id="firebaseUserInfo">Loading account...</p>
 
-      <span style="color:#c49aff;font-size:12px;">
-        🔒 Private Account
-      </span>
+    <span id="accountPrivacyLabel"
+  style="color:#c49aff;font-size:12px;">
+  🔒 Private Account
+</span>
+
+<p id="accountFavouriteSong"
+  style="font-size:13px;margin-top:8px;">
+</p>
     </div>
 
   </div>
@@ -1037,10 +1042,17 @@ input::placeholder,textarea::placeholder{color:#887d96}
   </button>
 
 </div>
-  <!-- EDIT PROFILE PANEL -->
+
+<!-- EDIT PROFILE PANEL -->
 <div class="panel hidden" id="editProfilePanel">
 
   <h3>✏️ Edit My Profile</h3>
+
+  <label>Profile Photo</label>
+  <div style="margin:10px 0;">
+    <input id="editProfilePhoto" type="file"
+      accept="image/*">
+  </div>
 
   <label>Username</label>
   <input id="editUsername" type="text"
@@ -1050,6 +1062,17 @@ input::placeholder,textarea::placeholder{color:#887d96}
   <textarea id="editBio"
     maxlength="120"
     placeholder="Tell something about your music taste"></textarea>
+
+  <label>Account Privacy</label>
+  <select id="editAccountPrivacy">
+    <option value="public">Public Account</option>
+    <option value="private">Private Account</option>
+  </select>
+
+  <label>Favourite Song</label>
+  <input id="editFavouriteSong"
+    type="text" maxlength="100"
+    placeholder="Enter song name">
 
   <div style="display:flex;gap:10px;margin-top:15px;">
 
@@ -1066,6 +1089,7 @@ input::placeholder,textarea::placeholder{color:#887d96}
   <p id="editProfileStatus"></p>
 
 </div>
+
   
   <!-- MUSICO BADGE VAULT -->
   <div class="panel" id="badgeVault">
@@ -2920,6 +2944,28 @@ window.renderAccount = async function(){
     if(!snapshot.exists()) return;
 
     const profile = snapshot.data();
+    
+const privacyLabel =
+  document.getElementById("accountPrivacyLabel");
+
+if(privacyLabel){
+  const isPrivate = profile.accountPrivacy === "private";
+
+  privacyLabel.textContent = isPrivate
+    ? "🔒 Private Account"
+    : "🌐 Public Account";
+}
+
+const favouriteSongElement =
+  document.getElementById("accountFavouriteSong");
+
+if(favouriteSongElement){
+  favouriteSongElement.textContent =
+    profile.favouriteSong
+      ? "♫ Favourite Song: " + profile.favouriteSong
+      : "";
+}
+
 
     if(usernameElement){
       usernameElement.textContent = profile.username || "MUSICO User";
@@ -2958,7 +3004,8 @@ if(bioElement){
 function updateAccountStats(){
   // Old local account stats removed.
 }
-  function openEditProfile(){
+  
+function openEditProfile(){
 
   const panel = document.getElementById("editProfilePanel");
 
@@ -2968,8 +3015,31 @@ function updateAccountStats(){
   document.getElementById("editBio").value =
     document.getElementById("accountBio").textContent;
 
+  const user = window.firebaseAuth?.currentUser;
+
+  if(user){
+    const profileRef = window.firestoreDoc(
+      window.firebaseDB,
+      "users",
+      user.uid
+    );
+
+    window.firestoreGetDoc(profileRef).then(snapshot => {
+      if(!snapshot.exists()) return;
+
+      const profile = snapshot.data();
+
+      document.getElementById("editAccountPrivacy").value =
+        profile.accountPrivacy || "public";
+
+      document.getElementById("editFavouriteSong").value =
+        profile.favouriteSong || "";
+    });
+  }
+
   panel.classList.remove("hidden");
 }
+
 
 function closeEditProfile(){
 
@@ -2989,6 +3059,14 @@ async function saveEditedProfile(){
 
   const bio =
     document.getElementById("editBio").value.trim();
+  const accountPrivacy =
+  document.getElementById("editAccountPrivacy").value;
+
+const favouriteSong =
+  document.getElementById("editFavouriteSong").value.trim();
+
+const photoFile =
+  document.getElementById("editProfilePhoto").files[0];
 
   const status =
     document.getElementById("editProfileStatus");
@@ -3018,10 +3096,14 @@ async function saveEditedProfile(){
   user.uid
 );
 
+
 await window.firestoreSetDoc(profileRef, {
   username: username,
-  bio: bio
+  bio: bio,
+  accountPrivacy: accountPrivacy,
+  favouriteSong: favouriteSong
 }, { merge: true });
+
 
     document.getElementById("accountUsername")
       .textContent = username;
