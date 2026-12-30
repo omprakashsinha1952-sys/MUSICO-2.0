@@ -2442,11 +2442,25 @@ async function searchMusic(){
   }
 
   if(audiusResult.status === "fulfilled"){
-    audiusTracks =
-      (audiusResult.value.data || [])
-      .filter(track => track.is_streamable !== false)
-      .map(normalizeAudiusTrack)
-      .filter(Boolean);
+  const normalizedQuery = query
+    .toLowerCase()
+    .trim();
+
+  audiusTracks =
+    (audiusResult.value.data || [])
+    .filter(track => track.is_streamable !== false)
+    .filter(track => {
+      const artist = (
+        track.user?.name ||
+        track.user?.handle ||
+        track.artist_name ||
+        ""
+      ).toLowerCase().trim();
+
+      return artist.includes(normalizedQuery);
+    })
+    .map(normalizeAudiusTrack)
+    .filter(Boolean);
   }
 
   searchTracks = [
