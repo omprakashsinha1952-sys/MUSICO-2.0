@@ -2441,10 +2441,11 @@ async function searchMusic(){
       jamendoResult.value.results || [];
   }
 
-  if(audiusResult.status === "fulfilled"){
+if(audiusResult.status === "fulfilled"){
   const normalizedQuery = query
     .toLowerCase()
-    .trim();
+    .trim()
+    .replace(/\s+/g, " ");
 
   audiusTracks =
     (audiusResult.value.data || [])
@@ -2455,39 +2456,18 @@ async function searchMusic(){
         track.user?.handle ||
         track.artist_name ||
         ""
+      ).toLowerCase().trim().replace(/\s+/g, " ");
+
+      const title = (
+        track.title || ""
       ).toLowerCase().trim();
 
-      return artist.includes(normalizedQuery);
+      return artist === normalizedQuery ||
+             title.includes(normalizedQuery);
     })
     .map(normalizeAudiusTrack)
     .filter(Boolean);
-  }
-
-  searchTracks = [
-    ...jamendoTracks,
-    ...audiusTracks
-  ];
-
-  if(!searchTracks.length){
-
-    results.innerHTML =
-      '<div class="empty">' +
-      'No tracks found. Try another search.' +
-      '</div>';
-
-    return;
-  }
-
-  renderTracks(searchTracks,"onlineResults");
-
-  if(
-    jamendoResult.status === "rejected" &&
-    audiusResult.status === "rejected"
-  ){
-    results.innerHTML =
-      '<div class="empty">Music search failed. Check your internet connection.</div>';
-  }
-  }
+}
   function normalizeAudiusTrack(track){
 
   const id = track.id || track.track_id;
