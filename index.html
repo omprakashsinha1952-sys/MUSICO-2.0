@@ -2442,6 +2442,7 @@ async function searchMusic(){
   }
 
 if(audiusResult.status === "fulfilled"){
+
   const normalizedQuery = query
     .toLowerCase()
     .trim()
@@ -2450,23 +2451,77 @@ if(audiusResult.status === "fulfilled"){
   audiusTracks =
     (audiusResult.value.data || [])
     .filter(track => track.is_streamable !== false)
-    .filter(track => {
-      const artist = (
-        track.user?.name ||
-        track.user?.handle ||
-        track.artist_name ||
-        ""
-      ).toLowerCase().trim().replace(/\s+/g, " ");
+    .map(track => {
 
-      const title = (
-        track.title || ""
-      ).toLowerCase().trim();
+      const normalized = normalizeAudiusTrack(track);
 
-      return artist === normalizedQuery ||
-             title.includes(normalizedQuery);
+      if(!normalized) return null;
+
+      const artist = normalized.artist_name
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, " ");
+
+      const title = normalized.name
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, " ");
+
+      let score = 0;
+
+      if(artist === normalizedQuery) score += 100;
+      else if(artist.includes(normalizedQuery)) score += 60;
+
+      if(title === normalizedQuery) score += 90;
+      else if(title.includes(normalizedQuery)) score += 50;
+
+      if(score === 0) return null;
+
+      return {
+        ...normalized,
+        searchScore: score
+      };
+
     })
-    .map(normalizeAudiusTrack)
-    .filter(Boolean);
+    .filter(Boolean)
+    .sort((a,b) => b.searchScore - a.searchScore);
+}
+    if(
+    jamendoResult.status === "rejected" &&
+    audiusResult.status === "rejected"
+  ){
+    results.innerHTML =
+      '<div class="empty">Music search failed. Check your internet connection.</div>';
+    return;
+  }
+
+  const uniqueTracks = [];
+  const seenTracks = new Set();
+
+  [...jamendoTracks, ...audiusTracks].forEach(track => {
+    const title = (track.name || track.title || "")
+      .toLowerCase().trim();
+
+    const artist = (track.artist_name || track.artist || "")
+      .toLowerCase().trim();
+
+    const key = title + "|" + artist;
+
+    if(!title || !artist || seenTracks.has(key)) return;
+
+    seenTracks.add(key);
+    uniqueTracks.push(track);
+  });
+
+  searchTracks = uniqueTracks;
+
+  if(!searchTracks.length){
+    results.innerHTML =
+      '<div class="empty">No tracks found. Try another search.</div>';
+    return;
+  }
+
+  renderTracks(searchTracks,"onlineResults");
 }
   function normalizeAudiusTrack(track){
 
